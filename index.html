@@ -304,8 +304,8 @@
         <h1>新电脑开荒必备<br>一站式软件下载</h1>
         <p>精选优质免费软件，按类别整理，助你快速搭建理想工作环境</p>
         <div class="stats">
-            <div class="stat-item"><div class="stat-num">120+</div><div class="stat-label">精选软件</div></div>
-            <div class="stat-item"><div class="stat-num">17</div><div class="stat-label">分类目录</div></div>
+            <div class="stat-item"><div class="stat-num">250+</div><div class="stat-label">精选软件</div></div>
+            <div class="stat-item"><div class="stat-num">23</div><div class="stat-label">分类目录</div></div>
             <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">官网直链</div></div>
         </div>
     </div>
@@ -340,6 +340,13 @@
             <button class="cat-tab" data-cat="network" onclick="selectCategory('network')">🌍 网络工具</button>
             <button class="cat-tab" data-cat="design" onclick="selectCategory('design')">🎨 设计素材</button>
             <button class="cat-tab" data-cat="printer" onclick="selectCategory('printer')">🖨️ 打印扫描</button>
+            <button class="cat-tab" data-cat="audio" onclick="selectCategory('audio')">🎵 音频制作</button>
+            <button class="cat-tab" data-cat="live" onclick="selectCategory('live')">📡 直播工具</button>
+            <button class="cat-tab" data-cat="productivity" onclick="selectCategory('productivity')">⚡ 效率工具</button>
+            <button class="cat-tab" data-cat="learning" onclick="selectCategory('learning')">📚 学习工具</button>
+            <button class="cat-tab" data-cat="finance" onclick="selectCategory('finance')">💰 金融理财</button>
+            <button class="cat-tab" data-cat="education" onclick="selectCategory('education')">🎓 教育学习</button>
+            <button class="cat-tab" data-cat="reading" onclick="selectCategory('reading')">📖 阅读写作</button>
         </div>
 
         <div class="software-grid" id="softwareGrid"></div>
@@ -524,10 +531,95 @@ const software = [
     { name: "ABBYY FineReader", desc: "专业 OCR 文字识别", cat: "printer", icon: "👁️", color: "#e31937", url: "https://abbyy.com/finereader/" },
     { name: "NirCmd", desc: "系统命令小工具集", cat: "printer", icon: "🔧", color: "#f59e0b", url: "https://www.nirsoft.net/utils/nircmd.html" },
 
-    // 字体图标
+// 字体图标
     { name: "字魂", desc: "免费商用字体下载", cat: "design", icon: "🔤", color: "#ef4444", url: "https://www.hivemade.com/" },
     { name: "IconPark", desc: "开源图标库", cat: "design", icon: "🎯", color: "#7c3aed", url: "https://iconpark.oceanengine.com/" },
     { name: "Iconfont", desc: "阿里巴巴矢量图标库", cat: "design", icon: "📌", color: "#ff5000", url: "https://www.iconfont.cn/" },
+
+    // 音频制作
+    { name: "FL Studio", desc: "知名音乐制作DAW", cat: "audio", icon: "🎹", color: "#ff6b00", url: "https://www.image-line.com/" },
+    { name: "Logic Pro", desc: "Apple专业音频工作站", cat: "audio", icon: "🎵", color: "#f55555", url: "https://www.apple.com/logic-pro/" },
+    { name: "Ableton Live", desc: "电子音乐制作与现场演出", cat: "audio", icon: "🎛️", color: "#3b82f6", url: "https://www.ableton.com/" },
+    { name: "Cubase", desc: "Steinberg专业录音宿主", cat: "audio", icon: "🎼", color: "#ef4444", url: "https://www.steinberg.net/" },
+    { name: "Reaper", desc: "轻量级数字音频编辑器", cat: "audio", icon: "🔊", color: "#0ea5e9", url: "https://www.reaper.fm/" },
+    { name: "OBS Studio", desc: "开源直播录屏软件", cat: "audio", icon: "📹", color: "#333", url: "https://obsproject.com/zh-cn" },
+    { name: "NCH Swift Sound", desc: "跨平台音频编辑套件", cat: "audio", icon: "🎤", color: "#7c3aed", url: "https://www.nch.com.au/swift-sound/" },
+
+    // 直播工具
+    { name: "OBS Studio", desc: "最强开源直播推流软件", cat: "live", icon: "📡", color: "#333", url: "https://obsproject.com/zh-cn" },
+    { name: "Streamlabs Desktop", desc: "功能丰富的直播助手", cat: "live", icon: "🎬", color: "#9146ff", url: "https://streamlabs.com/" },
+    { name: "XSplit Broadcaster", desc: "专业直播解说软件", cat: "live", icon: "📺", color: "#f59e0b", url: "https://www.xsplit.com/" },
+    { name: "直播伴侣", desc: "快手官方直播软件", cat: "live", icon: "🟠", color: "#ff6600", url: "https://live.kuaishou.com/" },
+    { name: "斗鱼直播伴侣", desc: "斗鱼官方直播工具", cat: "live", icon: "🐟", color: "#00a0e9", url: "https://pc.douyu.com/" },
+
+    // 效率工具
+    { name: "Raycast", desc: "Mac效率启动器替代品", cat: "productivity", icon: "⚡", color: "#f97316", url: "https://www.raycast.com/" },
+    { name: "Listmonk", desc: "邮件列表自托管工具", cat: "productivity", icon: "📧", color: "#3b82f6", url: "https://listmonk.app/" },
+    { name: "uTools", desc: "国产效率工具合集", cat: "productivity", icon: "🔧", color: "#3b82f6", url: "https://u.tools/" },
+    { name: "Quicker", desc: "中文Windows效率神器", cat: "productivity", icon: "🚀", color: "#ef4444", url: "https://getquicker.net/" },
+    { name: "Wox", desc: "开源启动器工具", cat: "productivity", icon: "🪄", color: "#f59e0b", url: "https://www.wox.one/" },
+    { name: "PowerToys", desc: "微软Windows高级工具集", cat: "productivity", icon: "🛠️", color: "#0078d4", url: "https://github.com/microsoft/PowerToys" },
+    { name: "AutoHotkey", desc: "自动化脚本与快捷键", cat: "productivity", icon: "⌨️", color: "#4a90d9", url: "https://www.autohotkey.com/" },
+    { name: "Typora", desc: "优雅Markdown编辑器", cat: "productivity", icon: "✍️", color: "#8b5cf6", url: "https://typora.io/" },
+    { name: "Snipaste", desc: "截图贴图神器", cat: "productivity", icon: "📋", color: "#10b981", url: "https://www.snipaste.com/" },
+    { name: "TextGet", desc: "剪贴板历史管理器", cat: "productivity", icon: "📎", color: "#7c3aed", url: "https://www.textget.com/" },
+
+    // 设计创作
+    { name: "Photoshop", desc: "Adobe图像编辑标杆", cat: "design", icon: "🎨", color: "#31a8ff", url: "https://www.adobe.com/products/photoshop.html" },
+    { name: "Illustrator", desc: "Adobe矢量图形设计", cat: "design", icon: "✒️", color: "#ff9a00", url: "https://www.adobe.com/products/illustrator.html" },
+    { name: "Figma", desc: "在线协作UI设计工具", cat: "design", icon: "🟣", color: "#a259ff", url: "https://www.figma.com/" },
+    { name: "Sketch", desc: "Mac专属UI设计工具", cat: "design", icon: "✏️", color: "#f7bf4a", url: "https://www.sketch.com/" },
+    { name: "CorelDRAW", desc: "老牌矢量绘图软件", cat: "design", icon: "🖌️", color: "#00a551", url: "https://www.coreldraw.com/" },
+    { name: "GIMP", desc: "开源图像编辑器", cat: "design", icon: "🐻", color: "#7433aa", url: "https://www.gimp.org/" },
+    { name: "Inkscape", desc: "免费矢量图形编辑器", cat: "design", icon: "🦎", color: "#000000", url: "https://inkscape.org/zh-cn/" },
+    { name: "Krita", desc: "数字绘画与插画软件", cat: "design", icon: "🎭", color: "#36b4ff", url: "https://krita.org/zh-cn/" },
+    { name: "Blender", desc: "开源3D建模渲染", cat: "design", icon: "🔶", color: "#ea7600", url: "https://www.blender.org/" },
+    { name: "MediBang Paint", desc: "漫画插画创作软件", cat: "design", icon: "🖊️", color: "#3b82f6", url: "https://medibangpaint.com/cn/" },
+    { name: "PicPick", desc: "全能屏幕截图设计工具", cat: "design", icon: "📷", color: "#10b981", url: "https://picpick.app/zh/" },
+    { name: "字魂", desc: "免费商用字体下载", cat: "design", icon: "🔤", color: "#ef4444", url: "https://www.hivemade.com/" },
+    { name: "IconPark", desc: "开源图标库", cat: "design", icon: "🎯", color: "#7c3aed", url: "https://iconpark.oceanengine.com/" },
+    { name: "Iconfont", desc: "阿里巴巴矢量图标库", cat: "design", icon: "📌", color: "#ff5000", url: "https://www.iconfont.cn/" },
+    { name: "Freepik", desc: "免费设计素材网站", cat: "design", icon: "🎁", color: "#13cfc2", url: "https://www.freepik.com/" },
+    { name: "Unsplash", desc: "高清免费摄影图库", cat: "design", icon: "📸", color: "#000000", url: "https://unsplash.com/" },
+    { name: "Pexels", desc: "免费商用图片视频", cat: "design", icon: "🖼️", color: "#063750", url: "https://www.pexels.com/zh-cn/" },
+
+    // 学习工具
+    { name: "慕课网", desc: "IT编程学习平台", cat: "learning", icon: "💻", color: "#3b82f6", url: "https://www.imooc.com/" },
+    { name: "B站学习", desc: "全网最大学习社区", cat: "learning", icon: "📚", color: "#fb7185", url: "https://www.bilibili.com/v/knowledge/" },
+    { name: "菜鸟教程", desc: "编程入门一站通", cat: "learning", icon: "🐦", color: "#e55b17", url: "https://www.runoob.com/" },
+    { name: "MDN Web Docs", desc: "Web开发权威文档", cat: "learning", icon: "📘", color: "#1a1a2e", url: "https://developer.mozilla.org/zh-CN/" },
+    { name: "GitHub Learning", desc: "免费编程课程", cat: "learning", icon: "🌟", color: "#6e40c9", url: "https://skills.github.com/" },
+    { name: "LeetCode", desc: "算法刷题面试必备", cat: "learning", icon: "🧩", color: "#ffa116", url: "https://leetcode.cn/" },
+    { name: "有道词典", desc: "智能离线词典", cat: "learning", icon: "📖", color: "#ff6600", url: "https://cidian.youdao.com/" },
+    { name: "欧路词典", desc: "权威词典随身查", cat: "learning", icon: "🅾️", color: "#0078d4", url: "https://www.eudic.net/" },
+    { name: "Anki", desc: "间隔重复记忆卡片", cat: "learning", icon: "🗂️", color: "#86efac", url: "https://apps.ankiweb.net/" },
+    { name: "Notion模板", desc: "知识管理模板资源", cat: "learning", icon: "📝", color: "#171717", url: "https://www.notion.so/templates" },
+
+    // 金融理财
+    { name: "同花顺", desc: "股票交易与投资分析", cat: "finance", icon: "📈", color: "#ef4444", url: "https://www.10jqka.com.cn/" },
+    { name: "东方财富", desc: "证券开户与财经资讯", cat: "finance", icon: "💰", color: "#ff6600", url: "https://www.eastmoney.com/" },
+    { name: "雪球", desc: "投资者社区交流平台", cat: "finance", icon: "❄️", color: "#3b82f6", url: "https://xueqiu.com/" },
+    { name: "支付宝", desc: "生活支付与理财平台", cat: "finance", icon: "💙", color: "#1677ff", url: "https://www.alipay.com/" },
+    { name: "微信理财通", desc: "腾讯旗下理财产品", cat: "finance", icon: "💚", color: "#07c160", url: "https://licaitong.weixin.qq.com/" },
+    { name: "网易有钱", desc: "智能记账理财", cat: "finance", icon: "📒", color: "#ef4444", url: "https://www.you.163.com/" },
+
+    // 教育
+    { name: "中国大学MOOC", desc: "名校公开课平台", cat: "education", icon: "🎓", color: "#3b82f6", url: "https://www.icourse163.org/" },
+    { name: "学堂在线", desc: "清华在线教育平台", cat: "education", icon: "📖", color: "#ef4444", url: "https://www.xuetangx.com/" },
+    { name: "超星学习通", desc: "高校教学管理平台", cat: "education", icon: "📱", color: "#2563eb", url: "https://www.chaoxing.com/" },
+    { name: "智慧树", desc: "大学生共享课程", cat: "education", icon: "🌳", color: "#10b981", url: "https://www.zhihuishu.com/" },
+    { name: "学信网", desc: "学历查询官方平台", cat: "education", icon: "🏫", color: "#ef4444", url: "https://www.chsi.com.cn/" },
+
+    // 阅读写作
+    { name: "知乎", desc: "中文问答社区", cat: "reading", icon: "💭", color: "#0668e1", url: "https://www.zhihu.com/" },
+    { name: "豆瓣", desc: "书籍影音评分社区", cat: "reading", icon: "📚", color: "#06b16b", url: "https://www.douban.com/" },
+    { name: "微信读书", desc: "正版电子书阅读", cat: "reading", icon: "📕", color: "#07c160", url: "https://weread.qq.com/" },
+    { name: "起点读书", desc: "网络文学阅读平台", cat: "reading", icon: "🖊️", color: "#ff6600", url: "https://www.qidian.com/" },
+    { name: "晋江文学城", desc: "女性向小说平台", cat: "reading", icon: "🌸", color: "#ec4899", url: "https://www.jjwxc.net/" },
+    { name: "得到", desc: "知识付费学习平台", cat: "reading", icon: "🎧", color: "#ff6600", url: "https://www.getdropbox.com/" },
+    { name: "微信输入法", desc: "腾讯轻量输入法", cat: "reading", icon: "⌨️", color: "#07c160", url: "https://rime.im/" },
+    { name: "搜狗输入法", desc: "智能候选词输入法", cat: "reading", icon: "🐦", color: "#1e90ff", url: "https://pinyin.sogou.com/" },
+    { name: "微软拼音", desc: "系统自带拼音输入法", cat: "reading", icon: "🔤", color: "#0078d4", url: "https://support.microsoft.com/zh-cn/windows/%E5%9C%A8-windows-%E4%B8%8A%E4%BD%BF%E7%94%A8%E8%BE%93%E5%85%A5%E6%B3%95-" },
 ];
 
 let currentCategory = 'all';
@@ -538,7 +630,9 @@ function getCatName(cat) {
         office:'办公文档', multimedia:'影音娱乐', dev:'开发工具',
         utility:'系统工具', download:'下载工具', comm:'通讯社交',
         cloud:'云存储', virtual:'虚拟机', simulator:'模拟器',
-        password:'密码管理', network:'网络工具', design:'设计素材', printer:'打印扫描'
+        password:'密码管理', network:'网络工具', design:'设计素材', printer:'打印扫描',
+        audio:'音频制作', live:'直播工具', productivity:'效率工具',
+        learning:'学习工具', finance:'金融理财', education:'教育学习', reading:'阅读写作'
     };
     return map[cat] || cat;
 }
