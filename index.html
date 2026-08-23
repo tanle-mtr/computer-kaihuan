@@ -304,8 +304,8 @@
         <h1>新电脑开荒必备<br>一站式软件下载</h1>
         <p>精选优质免费软件，按类别整理，助你快速搭建理想工作环境</p>
         <div class="stats">
-            <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">精选软件</div></div>
-            <div class="stat-item"><div class="stat-num">30</div><div class="stat-label">分类目录</div></div>
+            <div class="stat-item"><div class="stat-num">650+</div><div class="stat-label">精选软件</div></div>
+            <div class="stat-item"><div class="stat-num">37</div><div class="stat-label">分类目录</div></div>
             <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">官网直链</div></div>
         </div>
     </div>
@@ -354,6 +354,12 @@
             <button class="cat-tab" data-cat="encrypt" onclick="selectCategory('encrypt')">🔒 加密工具</button>
             <button class="cat-tab" data-cat="package" onclick="selectCategory('package')">📦 包管理器</button>
             <button class="cat-tab" data-cat="aipaint" onclick="selectCategory('aipaint')">🎨 AI绘画</button>
+            <button class="cat-tab" data-cat="toolbox" onclick="selectCategory('toolbox')">🧰 工具箱</button>
+            <button class="cat-tab" data-cat="accelerator" onclick="selectCategory('accelerator')">🚀 加速器</button>
+            <button class="cat-tab" data-cat="remote" onclick="selectCategory('remote')">🖥️ 远程桌面</button>
+            <button class="cat-tab" data-cat="optimize" onclick="selectCategory('optimize')">⚡ 性能优化</button>
+            <button class="cat-tab" data-cat="recorder" onclick="selectCategory('recorder')">📹 屏幕录制</button>
+            <button class="cat-tab" data-cat="filemanager" onclick="selectCategory('filemanager')">📁 文件管理</button>
         </div>
 
         <div class="software-grid" id="softwareGrid"></div>
@@ -841,6 +847,97 @@ const software = [
     { name: "NovelAI", desc: "动漫风格AI绘画，角色一致性表现优秀", cat: "aipaint", icon: "📖", color: "#ec4899", url: "https://novelai.net/" },
     { name: "Leonardo AI", desc: "游戏资产AI生成平台，风格多样质量高", cat: "aipaint", icon: "🦁", color: "#f59e0b", url: "https://leonardo.ai/" },
     { name: "Playground AI", desc: "免费AI绘画平台，日生成量大无需排队", cat: "aipaint", icon: "🎪", color: "#3b82f6", url: "https://playgroundai.com/" },
+
+    // ========== 工具箱 (20款) ==========
+    { name: " NirSoft 全套", desc: "微软工程师出品系统诊断工具集，含100+小工具", cat: "toolbox", icon: "🔧", color: "#f59e0b", url: "https://www.nirsoft.net/" },
+    { name: "HJT 诊断", desc: "启动项和注册表分析工具，清理开机垃圾", cat: "toolbox", icon: "🔍", color: "#3b82f6", url: "https://www.majorgeeks.com/" },
+    { name: "Process Explorer", desc: "微软进程监控神器，替代任务管理器", cat: "toolbox", icon: "🔬", color: "#0078d4", url: "https://docs.microsoft.com/sysinternals/downloads/process-explorer" },
+    { name: "TCPView", desc: "网络连接实时监控，查看端口占用情况", cat: "toolbox", icon: "🌐", color: "#0078d4", url: "https://docs.microsoft.com/sysinternals/downloads/tcpview" },
+    { name: "Autoruns", desc: "开机启动项全面管理，彻底清除自启程序", cat: "toolbox", icon: "🚀", color: "#0078d4", url: "https://docs.microsoft.com/sysinternals/downloads/autoruns" },
+    { name: "WinObj", desc: "Windows对象管理器查看器，系统内核级诊断", cat: "toolbox", icon: "🪟", color: "#0078d4", url: "https://docs.microsoft.com/sysinternals/downloads/winobj" },
+    { name: "Handle", desc: "文件句柄查询工具，查找占用文件的进程", cat: "toolbox", icon: "📎", color: "#0078d4", url: "https://docs.microsoft.com/sysinternals/downloads/handle" },
+    { name: "AccessChk", desc: "权限检查工具，查看文件注册表访问权限", cat: "toolbox", icon: "🔐", color: "#0078d4", url: "https://docs.microsoft.com/sysinternals/downloads/accesschk" },
+    { name: "PSExec", desc: "远程执行进程工具，批量管理多台电脑", cat: "toolbox", icon: "⚡", color: "#0078d4", url: "https://docs.microsoft.com/sysinternals/downloads/psexec" },
+    { name: "ShellExView", desc: "浏览器扩展管理工具，禁用无用右键菜单", cat: "toolbox", icon: "📁", color: "#0078d4", url: "https://www.nirsoft.net/utils/shellexview.html" },
+    { name: "IObit Smart Defender", desc: "系统防御监控工具，实时保护电脑安全", cat: "toolbox", icon: "🛡️", color: "#10b981", url: "https://www.iobit.com/" },
+    { name: "HWInfo Reporter", desc: "硬件信息报告生成工具，导出详细规格", cat: "toolbox", icon: "📊", color: "#3b82f6", url: "https://www.hwinfo.com/" },
+    { name: "Belarc Advisor", desc: "电脑配置详情扫描工具，生成完整报告", cat: "toolbox", icon: "🏗️", color: "#ef4444", url: "https://www.belarc.com/" },
+    { name: "SpecFla", desc: "系统规格快速查看工具，轻量便携", cat: "toolbox", icon: "📋", color: "#f59e0b", url: "https://www.specfla.com/" },
+    { name: "CPUID CPU-Z", desc: "处理器详情检测，电压频率温度一览", cat: "toolbox", icon: "📊", color: "#f59e0b", url: "https://www.cpuid.com/softwares/cpu-z.html" },
+    { name: "GPU-Z", desc: "显卡详细参数检测，显存时序都清楚", cat: "toolbox", icon: "🎮", color: "#d01871", url: "https://www.techpowerup.com/gpuz/" },
+    { name: "CrystalDiskInfo", desc: "硬盘健康监控工具，SMART信息实时查看", cat: "toolbox", icon: "💾", color: "#3b82f6", url: "https://crystalmark.info/en/software/crystaldiskinfo/" },
+    { name: "CrystalDiskMark", desc: "硬盘速度测试工具，读写性能精准测评", cat: "toolbox", icon: "⚡", color: "#00b4d8", url: "https://crystalmark.info/en/software/crystaldiskmark/" },
+    { name: "Hard Disk Sentinel", desc: "硬盘健康监测预警，寿命预测准确", cat: "toolbox", icon: "🔍", color: "#1a1a2e", url: "https://www.hdsentinel.com/" },
+    { name: "AIDA64", desc: "全能系统信息诊断工具，功能最全最强", cat: "toolbox", icon: "🖥️", color: "#ff6600", url: "https://www.aida64.com/" },
+
+    // ========== 加速器 (15款) ==========
+    { name: "UU加速器", desc: "网易游戏加速器，主机PC手游全覆盖", cat: "accelerator", icon: "🚀", color: "#ff6600", url: "https://uu.163.com/" },
+    { name: "雷神加速器", desc: "网宿科技游戏加速，延迟低稳定不掉线", cat: "accelerator", icon: "⚡", color: "#f59e0b", url: "https://www.leisu.com/" },
+    { name: "奇游加速器", desc: "电竞级游戏加速，FPS游戏专项优化", cat: "accelerator", icon: "🎯", color: "#3b82f6", url: "https://www.qiyoo.com/" },
+    { name: "biubiu加速器", desc: "免费手游加速器，热门游戏全覆盖", cat: "accelerator", icon: "📱", color: "#ef4444", url: "https://www.biubiu.com/" },
+    { name: "海豚加速器", desc: "跨平台游戏加速，主机PC手游通用", cat: "accelerator", icon: "🐬", color: "#0ea5e9", url: "https://www.dolphin Accelerator.com/" },
+    { name: "迅游加速器", desc: "老牌游戏加速品牌，Steam/Epic全覆盖", cat: "accelerator", icon: "🐆", color: "#f59e0b", url: "https://www.xunlei.com/speedup/" },
+    { name: "快连加速器", desc: "性价比高游戏加速，多线路智能选择", cat: "accelerator", icon: "💨", color: "#10b981", url: "https://www.kuai lian.com/" },
+    { name: "奇游堡", desc: "主机专用加速器，PS/Xbox/Switch全覆盖", cat: "accelerator", icon: "🎮", color: "#3b82f6", url: "https://www.qiy堡.com/" },
+    { name: "浪尖加速器", desc: "海外游戏加速，专线节点稳定低延迟", cat: "accelerator", icon: "🌊", color: "#0ea5e9", url: "https://www.lj-accelerator.com/" },
+    { name: "八戒加速器", desc: "性价比手游加速，免费时长领不停", cat: "accelerator", icon: "🐷", color: "#f59e0b", url: "https://www.bajiejjq.com/" },
+    { name: "Photon", desc: "国际游戏加速服务，全球节点覆盖广", cat: "accelerator", icon: "☄️", color: "#7c3aed", url: "https://www.photonstorm.com/" },
+    { name: "ExitLag", desc: "全球游戏加速器，一键优化路由路径", cat: "accelerator", icon: "🚪", color: "#3b82f6", url: "https://exitlag.com/" },
+    { name: "No Latency", desc: "免费游戏加速器，无需注册即可使用", cat: "accelerator", icon: "⏱️", color: "#10b981", url: "https://www.nolatency.com/" },
+    { name: "Gear UP Booster", desc: "系统级网络优化工具，清理后台占用", cat: "accelerator", icon: "⚙️", color: "#f59e0b", url: "https://gearupbooster.com/" },
+    { name: "SmartDNS", desc: "智能DNS解析加速，绕过地理限制", cat: "accelerator", icon: "🌍", color: "#3b82f6", url: "https://www.smartdnsproxy.com/" },
+
+    // ========== 远程桌面 (10款) ==========
+    { name: "TeamViewer", desc: "全球最受欢迎远程控制软件，跨平台稳定", cat: "remote", icon: "🖥️", color: "#0092de", url: "https://www.teamviewer.com/" },
+    { name: "AnyDesk", desc: "轻量级远程桌面，传输速度快延迟低", cat: "remote", icon: "📡", color: "#00baff", url: "https://anydesk.com/zh" },
+    { name: "向日葵", desc: "国产远程办公首选，手机电脑互通", cat: "remote", icon: "🌻", color: "#ff6600", url: "https://www.oray.com/sunlogin" },
+    { name: "ToDesk", desc: "国产免费远程桌面，4K高清低延迟", cat: "remote", icon: "🖥️", color: "#3b82f6", url: "https://www.todesk.com/" },
+    { name: "Windows 远程桌面", desc: "系统自带RDP客户端，内网传输零成本", cat: "remote", icon: "🪟", color: "#0078d4", url: "https://support.microsoft.com/windows/远程桌面连接-5695152d-55e8-48b8-9f1a-3a7db96a4a80" },
+    { name: "RustDesk", desc: "开源远程桌面，自建服务器完全可控", cat: "remote", icon: "🦀", color: "#dea584", url: "https://rustdesk.com/" },
+    { name: "RealVNC", desc: "老牌VNC远程工具，企业级安全可靠", cat: "remote", icon: "🔗", color: "#00aeff", url: "https://www.realvnc.com/" },
+    { name: "Splashtop", desc: "企业级远程桌面，支持多设备批量管理", cat: "remote", icon: "💻", color: "#ff6600", url: "https://www.splashtop.com/" },
+    { name: "Zoom Remote", desc: "Zoom远程桌面插件，会议场景无缝切换", cat: "remote", icon: "📹", color: "#2d8cff", url: "https://zoom.us/" },
+    { name: "Parsec", desc: "游戏级远程串流，超低延迟高清画面", cat: "remote", icon: "🎮", color: "#3b82f6", url: "https://parsec.app/" },
+
+    // ========== 性能优化 (12款) ==========
+    { name: "Wise Care 365", desc: "一站式系统优化清理，注册表修复加速", cat: "optimize", icon: "⚡", color: "#10b981", url: "https://www.wisecleaner.com/wise-care-365.html" },
+    { name: "CCleaner", desc: "垃圾清理注册表修复，提升系统运行速度", cat: "optimize", icon: "🗑️", color: "#f59e0b", url: "https://www.ccleaner.com/" },
+    { name: "Advanced SystemCare", desc: "IObit系统加速利器，一键优化性能", cat: "optimize", icon: "🚀", color: "#3b82f6", url: "https://www.iobit.com/en/advancedsystemcare.php" },
+    { name: "Dism++", desc: "系统清理瘦身工具，释放C盘空间立竿见影", cat: "optimize", icon: "⚙️", color: "#8b5cf6", url: "https://www.chuyu.me/" },
+    { name: "Glary Utilities", desc: "系统维护工具箱，启动加速清理垃圾", cat: "optimize", icon: "🔧", color: "#3b82f6", url: "https://www.glarysoft.com/" },
+    { name: "CleanMyPC", desc: "MacFan出品系统清理，界面美观功能全", cat: "optimize", icon: "✨", color: "#7c3aed", url: "https://macpaw.com/cleanmypc" },
+    { name: "BleachBit", desc: "开源磁盘清理工具，隐私数据彻底清除", cat: "optimize", icon: "🧹", color: "#f59e0b", url: "https://www.bleachbit.org/" },
+    { name: "PC Manager", desc: "微软官方电脑管家，轻量安全无广告", cat: "optimize", icon: "🪟", color: "#0078d4", url: "https://www.microsoft.com/pc-manager" },
+    { name: "Wise Disk Cleaner", desc: "磁盘碎片整理工具，机械硬盘提速明显", cat: "optimize", icon: "💽", color: "#10b981", url: "https://www.wisecleaner.com/wise-disk-cleaner.html" },
+    { name: "SmartDefrag", desc: "智能磁盘碎片整理，SSD优化免维护", cat: "optimize", icon: "📀", color: "#3b82f6", url: "https://www.smarttoolssoftware.com/smartdefrag/" },
+    { name: "Auslogics BoostSpeed", desc: "系统加速优化套件，一键提升性能", cat: "optimize", icon: "📈", color: "#00a8e8", url: "https://www.auslogics.com/boostspeed/" },
+    { name: "System Explorer", desc: "系统资源监控分析，找出卡顿元凶", cat: "optimize", icon: "🔍", color: "#7c3aed", url: "https://www.systemexplorer.com/" },
+
+    // ========== 屏幕录制 (10款) ==========
+    { name: "OBS Studio", desc: "最强开源录屏直播软件，多场景自由切换", cat: "recorder", icon: "📹", color: "#333", url: "https://obsproject.com/zh-cn" },
+    { name: "ShareX", desc: "截图录屏一体工具，支持OCR和自动上传", cat: "recorder", icon: "📸", color: "#7c3aed", url: "https://getsharex.com/" },
+    { name: "Bandicam", desc: "专业录屏软件，4K高帧率游戏录制", cat: "recorder", icon: "🎬", color: "#3b82f6", url: "https://www.bandicam.com/" },
+    { name: "Camtasia", desc: "屏幕录制加编辑一体化，教程制作首选", cat: "recorder", icon: "🎥", color: "#ff6600", url: "https://www.techsmith.com/camtasia.html" },
+    { name: "Apowersoft 录屏", desc: "多功能屏幕录制工具，支持多屏幕录制", cat: "recorder", icon: "📺", color: "#00a0e9", url: "https://www.apowerrecord.com/" },
+    { name: "FlashBack Express", desc: "免费录屏软件，编辑功能简单易用", cat: "recorder", icon: "⚡", color: "#f59e0b", url: "https://www.flashbackexpress.com/" },
+    { name: "ScreenRec", desc: "一键录屏分享工具，云端存储方便", cat: "recorder", icon: "🔄", color: "#7c3aed", url: "https://screenrec.com/" },
+    { name: "Loom", desc: "异步视频消息工具，屏幕+摄像头同录", cat: "recorder", icon: "💬", color: "#625DF5", url: "https://www.loom.com/" },
+    { name: "ScreenFlow", desc: "macOS专业录屏编辑，教程制作神器", cat: "recorder", icon: "🎞️", color: "#3b82f6", url: "https://www.telestream.net/screenflow/" },
+    { name: "EV录屏", desc: "国产免费录屏软件，功能齐全无水印", cat: "recorder", icon: "🅿️", color: "#3b82f6", url: "https://www.evernote.com.cn/" },
+
+    // ========== 文件管理 (12款) ==========
+    { name: "Total Commander", desc: "双栏文件管理器鼻祖，效率提升显著", cat: "filemanager", icon: "📁", color: "#3b82f6", url: "https://www.ghisler.com/" },
+    { name: "Directory Opus", desc: "Windows最强文件管理器，功能深度定制", cat: "filemanager", icon: "📂", color: "#0078d4", url: "https://www.gpsoft.com.au/" },
+    { name: "Free Commander", desc: "免费双栏文件管理器，界面友好功能全", cat: "filemanager", icon: "📋", color: "#10b981", url: "https://freecommander.com/" },
+    { name: "Directory Lister", desc: "轻量级文件列表生成器，FTP共享必备", cat: "filemanager", icon: "📃", color: "#f59e0b", url: "https://directorylister.com/" },
+    { name: "XYplorer", desc: "强大标签页文件管理器，脚本自动化支持", cat: "filemanager", icon: "🗂️", color: "#ef4444", url: "https://www.xyplorer.com/" },
+    { name: "Everything", desc: "毫秒级文件名搜索神器，支持正则通配符", cat: "filemanager", icon: "🔎", color: "#f59e0b", url: "https://www.voidtools.com/zh-cn/" },
+    { name: "TreeSize Free", desc: "磁盘空间可视分析，大文件快速定位", cat: "filemanager", icon: "🌲", color: "#10b981", url: "https://www.jam-software.com/treesize_free/" },
+    { name: "WizTree", desc: "3秒全盘扫描空间分析，比TreeSize更快", cat: "filemanager", icon: "🌳", color: "#f59e0b", url: "https://wiztreefree.com/" },
+    { name: "Freefilesync", desc: "开源文件同步工具，定时备份高效可靠", cat: "filemanager", icon: "🔄", color: "#3b82f6", url: "https://freefilesync.org/" },
+    { name: "GoodSync", desc: "专业文件同步备份，支持多平台多源", cat: "filemanager", icon: "✅", color: "#10b981", url: "https://www.goodsync.com/" },
+    { name: "Robocopy GUI", desc: "Windows高效复制工具图形界面版", cat: "filemanager", icon: "📦", color: "#0078d4", url: "https://github.com/anthony27/RoboCopyGUI" },
+    { name: "Teracopy", desc: "高级文件拷贝工具，断点续传出错重试", cat: "filemanager", icon: "📤", color: "#3b82f6", url: "https://www.codesector.com/teracopy" },
 ];
 
 
@@ -856,7 +953,9 @@ function getCatName(cat) {
         audio:'音频制作', live:'直播工具', productivity:'效率工具',
         learning:'学习工具', finance:'金融理财', education:'教育学习', reading:'阅读写作',
         image:'图片处理', note:'笔记软件', extension:'浏览器插件', smarthome:'智能家居',
-        encrypt:'加密工具', package:'包管理器', aipaint:'AI绘画'
+        encrypt:'加密工具', package:'包管理器', aipaint:'AI绘画',
+        toolbox:'工具箱', accelerator:'加速器', remote:'远程桌面',
+        optimize:'性能优化', recorder:'屏幕录制', filemanager:'文件管理'
     };
     return map[cat] || cat;
 }
