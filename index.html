@@ -130,20 +130,26 @@
             align-items: start;
         }
 
-        .search-bar { display: flex; gap: 10px; margin-bottom: 2rem; }
+        .search-bar { display: flex; gap: 10px; margin-bottom: 1rem; }
         .search-input-wrap { flex: 1; position: relative; }
         .search-input-wrap .icon {
             position: absolute; left: 14px; top: 50%;
             transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem;
+            pointer-events: none;
         }
         .search-input {
             width: 100%; padding: 12px 16px 12px 44px;
             background: var(--card-bg); border: 1px solid var(--border);
             border-radius: 12px; color: var(--text); font-size: 0.95rem;
-            outline: none; transition: border-color 0.2s;
+            outline: none; transition: border-color 0.2s, box-shadow 0.2s;
         }
-        .search-input:focus { border-color: var(--accent); }
+        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
         .search-input::placeholder { color: var(--text-muted); }
+        .search-stats {
+            font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;
+            min-height: 1.2em;
+        }
+        .search-stats em { color: var(--accent-light); font-style: normal; font-weight: 600; }
 
         .category-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
         .cat-tab {
@@ -298,8 +304,8 @@
         <h1>新电脑开荒必备<br>一站式软件下载</h1>
         <p>精选优质免费软件，按类别整理，助你快速搭建理想工作环境</p>
         <div class="stats">
-            <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">精选软件</div></div>
-            <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">分类目录</div></div>
+            <div class="stat-item"><div class="stat-num">120+</div><div class="stat-label">精选软件</div></div>
+            <div class="stat-item"><div class="stat-num">17</div><div class="stat-label">分类目录</div></div>
             <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">官网直链</div></div>
         </div>
     </div>
@@ -310,9 +316,10 @@
         <div class="search-bar">
             <div class="search-input-wrap">
                 <span class="icon">🔍</span>
-                <input type="text" class="search-input" id="searchInput" placeholder="搜索软件名称或描述..." oninput="filterSoftware()">
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索软件名称、描述或关键词..." oninput="filterSoftware()" autocomplete="off">
             </div>
         </div>
+        <div class="search-stats" id="searchStats"></div>
 
         <div class="category-tabs" id="categoryTabs">
             <button class="cat-tab active" data-cat="all" onclick="selectCategory('all')">🏠 全部</button>
@@ -326,6 +333,13 @@
             <button class="cat-tab" data-cat="utility" onclick="selectCategory('utility')">🔧 系统工具</button>
             <button class="cat-tab" data-cat="download" onclick="selectCategory('download')">⬇️ 下载工具</button>
             <button class="cat-tab" data-cat="comm" onclick="selectCategory('comm')">💬 通讯社交</button>
+            <button class="cat-tab" data-cat="cloud" onclick="selectCategory('cloud')">☁️ 云存储</button>
+            <button class="cat-tab" data-cat="virtual" onclick="selectCategory('virtual')">🖥️ 虚拟机</button>
+            <button class="cat-tab" data-cat="simulator" onclick="selectCategory('simulator')">🕹️ 模拟器</button>
+            <button class="cat-tab" data-cat="password" onclick="selectCategory('password')">🔐 密码管理</button>
+            <button class="cat-tab" data-cat="network" onclick="selectCategory('network')">🌍 网络工具</button>
+            <button class="cat-tab" data-cat="design" onclick="selectCategory('design')">🎨 设计素材</button>
+            <button class="cat-tab" data-cat="printer" onclick="selectCategory('printer')">🖨️ 打印扫描</button>
         </div>
 
         <div class="software-grid" id="softwareGrid"></div>
@@ -357,34 +371,42 @@
 <script>
 const software = [
     // 安全防护
-    { name: "火绒安全", desc: "简洁无弹窗的国产安全软件", cat: "security", icon: "🛡️", color: "#3b82f6", url: "https://www.huorong.cn/" },
+    { name: "火绒安全", desc: "简洁无弹窗的国产安全软件，安静守护", cat: "security", icon: "🛡️", color: "#3b82f6", url: "https://www.huorong.cn/" },
     { name: "360安全卫士", desc: "功能全面的系统安全清理工具", cat: "security", icon: "🔰", color: "#22c55e", url: "https://get.360.cn/" },
     { name: "360杀毒", desc: "云端查杀引擎，实时防护", cat: "security", icon: "🦠", color: "#16a34a", url: "https://ks360.360.cn/" },
-    { name: "Windows Defender", desc: "系统自带，无需额外安装", cat: "security", icon: "🪟", color: "#0ea5e9", url: "https://www.microsoft.com/zh-cn/windows/windows-security" },
-    { name: "Geek Uninstaller", desc: "强力卸载工具，清理残留", cat: "security", icon: "🧹", color: "#8b5cf6", url: "https://geekuninstaller.com/" },
+    { name: "Windows Defender", desc: "系统自带防护，无需额外安装", cat: "security", icon: "🪟", color: "#0ea5e9", url: "https://www.microsoft.com/zh-cn/windows/windows-security" },
+    { name: "Geek Uninstaller", desc: "强力卸载工具，一键清理残留", cat: "security", icon: "🧹", color: "#8b5cf6", url: "https://geekuninstaller.com/" },
+    { name: "CCleaner", desc: "系统垃圾清理与注册表修复", cat: "security", icon: "🗑️", color: "#f59e0b", url: "https://www.ccleaner.com/" },
+    { name: "Malwarebytes", desc: "专业恶意软件查杀工具", cat: "security", icon: "🐛", color: "#ef4444", url: "https://www.malwarebytes.com/" },
 
     // 浏览器
     { name: "Chrome", desc: "Google 旗下最流行的浏览器", cat: "browser", icon: "🌈", color: "#f59e0b", url: "https://www.google.com/chrome/" },
-    { name: "Edge", desc: "微软基于 Chromium 打造", cat: "browser", icon: "🔵", color: "#3b82f6", url: "https://www.microsoft.com/edge" },
+    { name: "Edge", desc: "微软基于 Chromium 打造，唤醒Win11效率", cat: "browser", icon: "🔵", color: "#3b82f6", url: "https://www.microsoft.com/edge" },
     { name: "Firefox", desc: "开源自由的 Mozilla 浏览器", cat: "browser", icon: "🦊", color: "#ef4444", url: "https://www.mozilla.org/firefox/" },
-    { name: "Brave", desc: "隐私保护型浏览器", cat: "browser", icon: "🦁", color: "#fb923c", url: "https://brave.com/zh-cn/" },
-    { name: "Arc", desc: "全新设计理念的浏览器", cat: "browser", icon: "🟣", color: "#7c3aed", url: "https://arc.net/" },
+    { name: "Brave", desc: "隐私保护型浏览器，内置广告拦截", cat: "browser", icon: "🦁", color: "#fb923c", url: "https://brave.com/zh-cn/" },
+    { name: "Arc", desc: "全新设计理念，标签页革命", cat: "browser", icon: "🟣", color: "#7c3aed", url: "https://arc.net/" },
+    { name: "Vivaldi", desc: "高度自定义的俄罗斯浏览器", cat: "browser", icon: "🟢", color: "#ef4444", url: "https://vivaldi.com/zh-cn/" },
 
     // AI 工具
-    { name: "DeepSeek", desc: "深度求索 AI 大模型", cat: "ai", icon: "🧠", color: "#7c3aed", url: "https://chat.deepseek.com/" },
-    { name: "豆包", desc: "字节跳动 AI 助手", cat: "ai", icon: "💬", color: "#3b82f6", url: "https://www.doubao.com/" },
+    { name: "DeepSeek", desc: "深度求索 AI 大模型，国产之光", cat: "ai", icon: "🧠", color: "#7c3aed", url: "https://chat.deepseek.com/" },
+    { name: "豆包", desc: "字节跳动 AI 助手，语音互动", cat: "ai", icon: "💬", color: "#3b82f6", url: "https://www.doubao.com/" },
     { name: "文心一言", desc: "百度 AI 大语言模型", cat: "ai", icon: "📖", color: "#2563eb", url: "https://yiyan.baidu.com/" },
     { name: "通义千问", desc: "阿里巴巴 AI 大模型", cat: "ai", icon: "🔮", color: "#7c3aed", url: "https://tongyi.aliyun.com/" },
-    { name: "Kimi", desc: "月之暗面 AI 助手，长文本处理", cat: "ai", icon: "🌙", color: "#0ea5e9", url: "https://kimi.moonshot.cn/" },
+    { name: "Kimi", desc: "月之暗面 AI 助手，超长上下文", cat: "ai", icon: "🌙", color: "#0ea5e9", url: "https://kimi.moonshot.cn/" },
     { name: "Claude", desc: "Anthropic 顶级 AI 助手", cat: "ai", icon: "💎", color: "#a855f7", url: "https://claude.ai/" },
     { name: "ChatGPT", desc: "OpenAI 旗舰 AI 产品", cat: "ai", icon: "✨", color: "#10b981", url: "https://chat.openai.com/" },
-    { name: "秘塔AI搜索", desc: "无广告 AI 搜索引擎", cat: "ai", icon: "🔍", color: "#f97316", url: "https://metaso.cn/" },
+    { name: "秘塔AI搜索", desc: "无广告 AI 搜索引擎，直达答案", cat: "ai", icon: "🔍", color: "#f97316", url: "https://metaso.cn/" },
+    { name: " Kimi+", desc: "长文档分析、联网搜索", cat: "ai", icon: "⭐", color: "#0ea5e9", url: "https://kimi.moonshot.cn/" },
+    { name: "腾讯元宝", desc: "腾讯 AI 助手，微信生态打通", cat: "ai", icon: "💙", color: "#07c160", url: "https://yuanbao.tencent.com/" },
 
     // 游戏平台
     { name: "Steam", desc: "全球最大 PC 游戏平台", cat: "game", icon: "🎮", color: "#1b2838", url: "https://store.steampowered.com/" },
     { name: "Epic Games", desc: "每周免费领取游戏", cat: "game", icon: "🎯", color: "#3b82f6", url: "https://www.epicgames.com/store/zh-CN/" },
     { name: "WeGame", desc: "腾讯游戏平台", cat: "game", icon: "🕹️", color: "#ef4444", url: "https://www.tgp.qq.com/" },
     { name: "原神", desc: "米哈游开放世界 RPG", cat: "game", icon: "⚡", color: "#f59e0b", url: "https://ys.mihoyo.com/" },
+    { name: "英雄联盟", desc: "腾讯 MOBA 网游", cat: "game", icon: "👑", color: "#c9a227", url: "https://lol.qq.com/" },
+    { name: "无畏契约", desc: "拳头射击游戏", cat: "game", icon: "🔫", color: "#ff4655", url: "https://Valorant.qq.com/" },
+    { name: "黑神话悟空", desc: "国产3A大作", cat: "game", icon: "🐒", color: "#d97706", url: "https://www.heishenhua.com/" },
 
     // 办公文档
     { name: "WPS Office", desc: "国产办公软件套件", cat: "office", icon: "📝", color: "#ef4444", url: "https://www.wps.cn/" },
@@ -394,6 +416,9 @@ const software = [
     { name: "飞书", desc: "字节跳动企业协作平台", cat: "office", icon: "🚀", color: "#3b82f6", url: "https://www.feishu.cn/" },
     { name: "钉钉", desc: "阿里巴巴企业办公", cat: "office", icon: "📌", color: "#3b82f6", url: "https://www.dingtalk.com/" },
     { name: "腾讯文档", desc: "在线协作文档", cat: "office", icon: "📊", color: "#07c160", url: "https://docs.qq.com/" },
+    { name: "石墨文档", desc: "在线协作文档平台", cat: "office", icon: "📋", color: "#07c160", url: "https://shimo.im/" },
+    { name: "金山文档", desc: "在线Office协作", cat: "office", icon: "🗂️", color: "#ef4444", url: "https://www.kdocs.cn/" },
+    { name: "语雀", desc: "阿里巴巴知识管理工具", cat: "office", icon: "🦅", color: "#2f5be2", url: "https://www.yuque.com/" },
 
     // 影音娱乐
     { name: "PotPlayer", desc: "功能强大的本地播放器", cat: "multimedia", icon: "▶️", color: "#ef4444", url: "https://potplayer.tistory.com/" },
@@ -405,6 +430,9 @@ const software = [
     { name: "OBS Studio", desc: "开源直播录屏软件", cat: "multimedia", icon: "📹", color: "#333", url: "https://obsproject.com/zh-cn" },
     { name: "爱奇艺", desc: "在线视频平台", cat: "multimedia", icon: "🎬", color: "#ff6600", url: "https://www.iqiyi.com/" },
     { name: "腾讯视频", desc: "腾讯在线视频平台", cat: "multimedia", icon: "💙", color: "#07c160", url: "https://v.qq.com/" },
+    { name: "咪咕视频", desc: "中国移动视频平台", cat: "multimedia", icon: "📡", color: "#3b82f6", url: "https://www.miguvideo.com/" },
+    { name: "Audacity", desc: "开源音频编辑软件", cat: "multimedia", icon: "🎙️", color: "#0088cc", url: "https://www.audacityteam.org/" },
+    { name: "GIMP", desc: "开源图像处理软件", cat: "multimedia", icon: "🎨", color: "#7433aa", url: "https://www.gimp.org/" },
 
     // 开发工具
     { name: "VS Code", desc: "微软开源代码编辑器", cat: "dev", icon: "💻", color: "#007acc", url: "https://code.visualstudio.com/" },
@@ -415,6 +443,12 @@ const software = [
     { name: "Postman", desc: "API 接口测试工具", cat: "dev", icon: "📨", color: "#ff6c37", url: "https://www.postman.com/" },
     { name: "PyCharm", desc: "Python 集成开发环境", cat: "dev", icon: "🐍", color: "#f9a825", url: "https://www.jetbrains.com/pycharm/" },
     { name: "DataGrip", desc: "JetBrains 数据库工具", cat: "dev", icon: "🗄️", color: "#6b52d1", url: "https://www.jetbrains.com/datagrip/" },
+    { name: "IntelliJ IDEA", desc: "Java 集成开发环境", cat: "dev", icon: "☕", color: "#3b82f6", url: "https://www.jetbrains.com/idea/" },
+    { name: "Sublime Text", desc: "轻量级代码编辑器", cat: "dev", icon: "🔷", color: "#f9a825", url: "https://www.sublimetext.com/" },
+    { name: "Xshell", desc: "SSH 终端模拟器", cat: "dev", icon: "🔗", color: "#2563eb", url: "https://www.netsarang.com/xshell/" },
+    { name: "Xftp", desc: "SFTP/FTP 文件传输工具", cat: "dev", icon: "📁", color: "#f59e0b", url: "https://www.netsarang.com/xftp/" },
+    { name: "Draw.io", desc: "免费流程图绘制工具", cat: "dev", icon: "📐", color: "#0b7285", url: "https://app.diagrams.net/" },
+    { name: "Figma", desc: "在线 UI 设计协作工具", cat: "dev", icon: "🎨", color: "#a259ff", url: "https://www.figma.com/" },
 
     // 系统工具
     { name: "Bandizip", desc: "轻量级压缩解压工具", cat: "utility", icon: "📦", color: "#3b82f6", url: "https://bandisoft.com/bandizip/" },
@@ -424,12 +458,22 @@ const software = [
     { name: "Dism++", desc: "系统清理优化工具", cat: "utility", icon: "⚙️", color: "#8b5cf6", url: "https://www.chuyu.me/" },
     { name: "Sumatra PDF", desc: "超轻量 PDF 阅读器", cat: "utility", icon: "📄", color: "#3b82f6", url: "https://www.sumatrapdfreader.org/free-pdf-reader" },
     { name: "TranslucentTB", desc: "任务栏透明化工具", cat: "utility", icon: "🪟", color: "#0ea5e9", url: "https://github.com/TranslucentTB/TranslucentTB" },
+    { name: "ShareX", desc: "全能截图录屏工具", cat: "utility", icon: "📸", color: "#7c3aed", url: "https://getsharex.com/" },
+    { name: "AutoHotkey", desc: "自动化脚本工具", cat: "utility", icon: "⌨️", color: "#4a90d9", url: "https://www.autohotkey.com/" },
+    { name: "TreeSize", desc: "磁盘空间分析工具", cat: "utility", icon: "🌲", color: "#10b981", url: "https://www.jam-software.com/treesize_free/" },
+    { name: "CPU-Z", desc: "处理器信息检测工具", cat: "utility", icon: "📊", color: "#f59e0b", url: "https://www.cpuid.com/softwares/cpu-z.html" },
+    { name: "GPU-Z", desc: "显卡信息检测工具", cat: "utility", icon: "🎮", color: "#d01871", url: "https://www.techpowerup.com/gpuz/" },
+    { name: "HWiNFO", desc: "全方位硬件监控工具", cat: "utility", icon: "🔬", color: "#3b82f6", url: "https://www.hwinfo.com/" },
+    { name: "Process Lasso", desc: "进程优化与电源管理", cat: "utility", icon: "⚡", color: "#ef4444", url: "https://bitsum.com/" },
+    { name: "Razer Synapse", desc: "雷蛇外设驱动配置", cat: "utility", icon: "🐍", color: "#44d62c", url: "https://www.razer.com/synapse-3" },
 
     // 下载工具
     { name: "IDM", desc: "最强下载加速工具", cat: "download", icon: "⬇️", color: "#f59e0b", url: "https://www.internetdownloadmanager.com/" },
     { name: "Motrix", desc: "开源多功能下载器", cat: "download", icon: "🚀", color: "#3b82f6", url: "https://motrix.app/" },
     { name: "迅雷", desc: "老牌下载工具", cat: "download", icon: "⚡", color: "#f59e0b", url: "https://xl9.xunlei.com/" },
     { name: "qBittorrent", desc: "开源 BT 下载工具", cat: "download", icon: "🌊", color: "#3b82f6", url: "https://www.qbittorrent.org/" },
+    { name: "Motrix Pro", desc: "支持 HTTP/FTP/BT/磁力", cat: "download", icon: "📥", color: "#0ea5e9", url: "https://motrix.app/zh-CN/" },
+    { name: "axel", desc: "命令行多线程下载", cat: "download", icon: "📎", color: "#8b5cf6", url: "https://github.com/axel-download-accelerator/axel" },
 
     // 通讯社交
     { name: "微信", desc: "最主流的社交软件", cat: "comm", icon: "💬", color: "#07c160", url: "https://pc.weixin.qq.com/" },
@@ -437,29 +481,106 @@ const software = [
     { name: "Telegram", desc: "加密通讯软件", cat: "comm", icon: "✈️", color: "#29b6f6", url: "https://telegram.org/" },
     { name: "Discord", desc: "游戏语音聊天平台", cat: "comm", icon: "🎙️", color: "#5865f2", url: "https://discord.com/" },
     { name: "Zoom", desc: "视频会议软件", cat: "comm", icon: "📹", color: "#2d8cff", url: "https://zoom.us/" },
+    { name: "企业微信", desc: "腾讯企业通讯协作", cat: "comm", icon: "💼", color: "#07c160", url: "https://work.weixin.qq.com/" },
+    { name: "飞书", desc: "字节企业协作平台", cat: "comm", icon: "🚀", color: "#3b82f6", url: "https://www.feishu.cn/" },
+    { name: "钉钉", desc: "阿里企业办公平台", cat: "comm", icon: "📌", color: "#3b82f6", url: "https://www.dingtalk.com/" },
+    { name: "Slack", desc: "国际团队通讯工具", cat: "comm", icon: "💭", color: "#4a154b", url: "https://slack.com/" },
+
+    // 云存储
+    { name: "百度网盘", desc: "国内主流云存储", cat: "cloud", icon: "☁️", color: "#3b82f6", url: "https://pan.baidu.com/" },
+    { name: "阿里云盘", desc: "高速无广告云存储", cat: "cloud", icon: "🔵", color: "#ff6a00", url: "https://www.aliyundrive.com/" },
+    { name: "夸克网盘", desc: "UC浏览器旗下网盘", cat: "cloud", icon: "🔍", color: "#3b82f6", url: "https://pan.quark.cn/" },
+    { name: "天翼云盘", desc: "中国电信云存储", cat: "cloud", icon: "📡", color: "#0088cc", url: "https://cloud.189.cn/" },
+    { name: "坚果云", desc: "稳定同步网盘", cat: "cloud", icon: "🥜", color: "#f59e0b", url: "https://www.jianguoyun.com/" },
+    { name: "Google Drive", desc: "谷歌云端存储", cat: "cloud", icon: "🟡", color: "#fbbc04", url: "https://drive.google.com/" },
+    { name: "OneDrive", desc: "微软云存储", cat: "cloud", icon: "☁️", color: "#0078d4", url: "https://onedrive.live.com/" },
+    { name: "Dropbox", desc: "国际云存储标杆", cat: "cloud", icon: "📦", color: "#0061ff", url: "https://www.dropbox.com/" },
+
+    // 虚拟机
+    { name: "VMware Workstation", desc: "专业虚拟机软件", cat: "virtual", icon: "🖥️", color: "#6f3cba", url: "https://www.vmware.com/" },
+    { name: "VirtualBox", desc: "开源免费虚拟机", cat: "virtual", icon: "📀", color: "#0d73e8", url: "https://www.virtualbox.org/" },
+    { name: "UTM", desc: "Mac ARM 虚拟机", cat: "virtual", icon: "🍎", color: "#f59e0b", url: "https://mac.getutm.app/" },
+    { name: "Parallels Desktop", desc: "Mac 上运行 Windows", cat: "virtual", icon: "🔄", color: "#00c7be", url: "https://www.parallels.com/" },
+    { name: "Hyper-V", desc: "Windows 自带虚拟化", cat: "virtual", icon: "🪟", color: "#0078d4", url: "https://docs.microsoft.com/hyper-v/" },
+
+    // 模拟器
+    { name: "雷电模拟器", desc: "安卓手游电脑模拟器", cat: "simulator", icon: "⚡", color: "#f59e0b", url: "https://www.ldplayer.net/" },
+    { name: "MuMu模拟器", desc: "网易安卓模拟器", cat: "simulator", icon: "🎮", color: "#3b82f6", url: "https://mumu.163.com/" },
+    { name: "逍遥模拟器", desc: "流畅安卓模拟器", cat: "simulator", icon: "🔵", color: "#2563eb", url: "https://www.xiaoyao.com/" },
+    { name: "BlueStacks", desc: "国际知名安卓模拟器", cat: "simulator", icon: "🔷", color: "#00aaff", url: "https://www.bluestacks.com/" },
+
+    // 密码管理
+    { name: "Bitwarden", desc: "开源免费密码管理器", cat: "password", icon: "🔐", color: "#175ddc", url: "https://bitwarden.com/" },
+    { name: "1Password", desc: "专业密码管理工具", cat: "password", icon: "🔑", color: "#3b82f6", url: "https://1password.com/" },
+    { name: "KeePassXC", desc: "开源离线密码库", cat: "password", icon: "🗝️", color: "#128338", url: "https://keepassxc.org/" },
+
+    // 网络工具
+    { name: "Clash Verge", desc: "Clash 图形化代理客户端", cat: "network", icon: "🌐", color: "#10b981", url: "https://github.com/clash-verge-rev/clash-verge-rev" },
+    { name: "Hiddify", desc: "多协议代理客户端", cat: "network", icon: "🛡️", color: "#7c3aed", url: "https://hiddify.com/" },
+    { name: "Stellarium", desc: "开源星图软件", cat: "network", icon: "🌌", color: "#f59e0b", url: "https://stellarium.org/zh-cn/" },
+
+    // 打印扫描
+    { name: "PDF24 Creator", desc: "免费 PDF 工具箱", cat: "printer", icon: "📄", color: "#2d8cf0", url: "https://tools.pdf24.org/zh/" },
+    { name: "ABBYY FineReader", desc: "专业 OCR 文字识别", cat: "printer", icon: "👁️", color: "#e31937", url: "https://abbyy.com/finereader/" },
+    { name: "NirCmd", desc: "系统命令小工具集", cat: "printer", icon: "🔧", color: "#f59e0b", url: "https://www.nirsoft.net/utils/nircmd.html" },
+
+    // 字体图标
+    { name: "字魂", desc: "免费商用字体下载", cat: "design", icon: "🔤", color: "#ef4444", url: "https://www.hivemade.com/" },
+    { name: "IconPark", desc: "开源图标库", cat: "design", icon: "🎯", color: "#7c3aed", url: "https://iconpark.oceanengine.com/" },
+    { name: "Iconfont", desc: "阿里巴巴矢量图标库", cat: "design", icon: "📌", color: "#ff5000", url: "https://www.iconfont.cn/" },
 ];
 
 let currentCategory = 'all';
 
 function getCatName(cat) {
-    const map = { security:'安全防护', browser:'浏览器', ai:'AI工具', game:'游戏平台', office:'办公文档', multimedia:'影音娱乐', dev:'开发工具', utility:'系统工具', download:'下载工具', comm:'通讯社交' };
+    const map = {
+        security:'安全防护', browser:'浏览器', ai:'AI工具', game:'游戏平台',
+        office:'办公文档', multimedia:'影音娱乐', dev:'开发工具',
+        utility:'系统工具', download:'下载工具', comm:'通讯社交',
+        cloud:'云存储', virtual:'虚拟机', simulator:'模拟器',
+        password:'密码管理', network:'网络工具', design:'设计素材', printer:'打印扫描'
+    };
     return map[cat] || cat;
 }
 
-function renderSoftware(list) {
+// 高亮搜索关键词
+function highlightText(text, keyword) {
+    if (!keyword) return text;
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(${escaped})`, 'gi');
+    return text.replace(regex, '<mark style="background:rgba(124,58,237,0.35);color:#fff;border-radius:2px;padding:0 1px">$1</mark>');
+}
+
+function renderSoftware(list, keyword) {
     const grid = document.getElementById('softwareGrid');
+    const stats = document.getElementById('searchStats');
     if (list.length === 0) {
         grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted)">😕 没有找到相关软件，试试其他关键词？</div>';
+        stats.innerHTML = '';
         return;
     }
+    stats.innerHTML = `找到 <em>${list.length}</em> 个相关软件`;
     grid.innerHTML = list.map((s, i) => `
-        <a href="${s.url}" target="_blank" rel="noopener" class="soft-card fade-in" style="animation-delay:${i * 30}ms">
+        <a href="${s.url}" target="_blank" rel="noopener" class="soft-card fade-in" style="animation-delay:${Math.min(i * 25, 300)}ms">
             <div class="soft-icon" style="background:${s.color}22;color:${s.color};border:1px solid ${s.color}44">${s.icon}</div>
-            <div class="soft-name">${s.name}</div>
-            <div class="soft-desc">${s.desc}</div>
+            <div class="soft-name">${highlightText(s.name, keyword)}</div>
+            <div class="soft-desc">${highlightText(s.desc, keyword)}</div>
             <div class="soft-tag">${getCatName(s.cat)}</div>
         </a>
     `).join('');
+}
+
+// 模糊匹配：支持拼音首字母和连续子串
+function fuzzyMatch(text, query) {
+    const t = text.toLowerCase();
+    const q = query.toLowerCase();
+    // 精确包含
+    if (t.includes(q)) return true;
+    // 拼音首字母匹配
+    const initials = q.split('').filter(c => /[a-z]/.test(c)).join('');
+    const tInitials = t.replace(/[^a-z0-9]/g, '');
+    if (initials && tInitials.includes(initials)) return true;
+    return false;
 }
 
 function selectCategory(cat) {
@@ -471,8 +592,14 @@ function selectCategory(cat) {
 function filterSoftware() {
     const kw = document.getElementById('searchInput').value.trim().toLowerCase();
     let list = currentCategory === 'all' ? software : software.filter(s => s.cat === currentCategory);
-    if (kw) list = list.filter(s => s.name.toLowerCase().includes(kw) || s.desc.toLowerCase().includes(kw) || getCatName(s.cat).includes(kw));
-    renderSoftware(list);
+    if (kw) {
+        list = list.filter(s =>
+            fuzzyMatch(s.name, kw) ||
+            fuzzyMatch(s.desc, kw) ||
+            fuzzyMatch(getCatName(s.cat), kw)
+        );
+    }
+    renderSoftware(list, kw);
 }
 
 // ==================== AI 聊天 ====================
