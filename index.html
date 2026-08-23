@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电脑开荒站 - 新电脑必备软件下载</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0f0f1a;
+            --card-bg: #1a1a2e;
+            --card-hover: #222240;
+            --accent: #7c3aed;
+            --accent-light: #a78bfa;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #2d2d4a;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), #ec4899);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+        .btn {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: #6d28d9; transform: translateY(-1px); }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { background: var(--card-bg); color: var(--text); }
+        .btn-sm { padding: 5px 12px; font-size: 0.8rem; }
+
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 50%, #16213e 100%);
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(124,58,237,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(236,72,153,0.06) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-2%, 2%) rotate(1deg); }
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .hero p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2rem; }
+        .stats { display: flex; justify-content: center; gap: 3rem; margin-top: 2rem; }
+        .stat-item { text-align: center; }
+        .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--accent-light); }
+        .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .search-bar { display: flex; gap: 10px; margin-bottom: 2rem; }
+        .search-input-wrap { flex: 1; position: relative; }
+        .search-input-wrap .icon {
+            position: absolute; left: 14px; top: 50%;
+            transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem;
+        }
+        .search-input {
+            width: 100%; padding: 12px 16px 12px 44px;
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 12px; color: var(--text); font-size: 0.95rem;
+            outline: none; transition: border-color 0.2s;
+        }
+        .search-input:focus { border-color: var(--accent); }
+        .search-input::placeholder { color: var(--text-muted); }
+
+        .category-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .cat-tab {
+            padding: 7px 16px; border-radius: 20px;
+            border: 1px solid var(--border); background: transparent;
+            color: var(--text-muted); cursor: pointer; font-size: 0.85rem;
+            transition: all 0.2s; display: flex; align-items: center; gap: 5px;
+        }
+        .cat-tab:hover { border-color: var(--accent); color: var(--text); }
+        .cat-tab.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+        .software-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .soft-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 14px; padding: 20px;
+            transition: all 0.25s; cursor: pointer;
+            text-decoration: none; color: inherit;
+            display: flex; flex-direction: column;
+            align-items: center; text-align: center; gap: 10px;
+        }
+        .soft-card:hover {
+            border-color: var(--accent); background: var(--card-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(124,58,237,0.15);
+        }
+        .soft-icon {
+            width: 56px; height: 56px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; flex-shrink: 0;
+        }
+        .soft-name { font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+        .soft-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+        .soft-tag {
+            font-size: 0.7rem; padding: 3px 8px; border-radius: 6px;
+            background: rgba(124,58,237,0.15); color: var(--accent-light); margin-top: 4px;
+        }
+
+        .ai-panel {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 16px; height: calc(100vh - 120px);
+            position: sticky; top: 84px;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .ai-header {
+            padding: 16px 20px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .ai-header-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--accent), #ec4899);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+        .ai-header-info h3 { font-size: 0.95rem; font-weight: 600; }
+        .ai-header-info span { font-size: 0.75rem; color: var(--success); }
+        .ai-messages {
+            flex: 1; overflow-y: auto; padding: 16px;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .ai-messages::-webkit-scrollbar { width: 4px; }
+        .ai-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+        .msg {
+            max-width: 88%; padding: 10px 14px;
+            border-radius: 12px; font-size: 0.88rem;
+            line-height: 1.6; white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .msg-user { background: var(--accent); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .msg-ai { background: #252545; color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; }
+        .msg-system {
+            background: rgba(16,185,129,0.1); color: var(--success);
+            align-self: center; font-size: 0.8rem; text-align: center;
+            padding: 6px 12px; border-radius: 8px;
+        }
+        .ai-input-area {
+            padding: 12px; border-top: 1px solid var(--border);
+            display: flex; gap: 8px;
+        }
+        .ai-textarea {
+            flex: 1; background: #252545; border: 1px solid var(--border);
+            border-radius: 10px; padding: 10px 14px; color: var(--text);
+            font-size: 0.88rem; resize: none; outline: none;
+            min-height: 44px; max-height: 120px; font-family: inherit;
+            line-height: 1.5; transition: border-color 0.2s;
+        }
+        .ai-textarea:focus { border-color: var(--accent); }
+        .ai-textarea::placeholder { color: var(--text-muted); }
+        .ai-send {
+            width: 44px; height: 44px; border-radius: 10px;
+            background: var(--accent); border: none; color: white;
+            cursor: pointer; font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s; flex-shrink: 0;
+        }
+        .ai-send:hover { background: #6d28d9; }
+        .ai-send:disabled { background: var(--border); cursor: not-allowed; }
+        .typing-indicator { display: flex; gap: 4px; padding: 12px 14px; align-self: flex-start; }
+        .typing-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--accent-light); animation: typingBounce 1.4s infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .footer {
+            text-align: center; padding: 2rem;
+            color: var(--text-muted); font-size: 0.82rem;
+            border-top: 1px solid var(--border); margin-top: 2rem;
+        }
+        @media (max-width: 1024px) {
+            .main { grid-template-columns: 1fr; }
+            .ai-panel { height: 500px; position: static; }
+        }
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.8rem; }
+            .stats { gap: 1.5rem; }
+            .software-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .fade-in { animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="#" class="logo">
+            <div class="logo-icon">🖥️</div>
+            <span>电脑开荒站</span>
+        </a>
+        <div class="header-actions">
+            <button class="btn btn-ghost btn-sm" onclick="scrollToAI()">💬 AI 助手</button>
+            <button class="btn btn-primary btn-sm" onclick="copyLink()">🔗 分享</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content fade-in">
+        <h1>新电脑开荒必备<br>一站式软件下载</h1>
+        <p>精选优质免费软件，按类别整理，助你快速搭建理想工作环境</p>
+        <div class="stats">
+            <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">精选软件</div></div>
+            <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">分类目录</div></div>
+            <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">官网直链</div></div>
+        </div>
+    </div>
+</section>
+
+<main class="main">
+    <div class="content-area">
+        <div class="search-bar">
+            <div class="search-input-wrap">
+                <span class="icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索软件名称或描述..." oninput="filterSoftware()">
+            </div>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs">
+            <button class="cat-tab active" data-cat="all" onclick="selectCategory('all')">🏠 全部</button>
+            <button class="cat-tab" data-cat="security" onclick="selectCategory('security')">🛡️ 安全防护</button>
+            <button class="cat-tab" data-cat="browser" onclick="selectCategory('browser')">🌐 浏览器</button>
+            <button class="cat-tab" data-cat="ai" onclick="selectCategory('ai')">🤖 AI 工具</button>
+            <button class="cat-tab" data-cat="game" onclick="selectCategory('game')">🎮 游戏平台</button>
+            <button class="cat-tab" data-cat="office" onclick="selectCategory('office')">📄 办公文档</button>
+            <button class="cat-tab" data-cat="multimedia" onclick="selectCategory('multimedia')">🎬 影音娱乐</button>
+            <button class="cat-tab" data-cat="dev" onclick="selectCategory('dev')">💻 开发工具</button>
+            <button class="cat-tab" data-cat="utility" onclick="selectCategory('utility')">🔧 系统工具</button>
+            <button class="cat-tab" data-cat="download" onclick="selectCategory('download')">⬇️ 下载工具</button>
+            <button class="cat-tab" data-cat="comm" onclick="selectCategory('comm')">💬 通讯社交</button>
+        </div>
+
+        <div class="software-grid" id="softwareGrid"></div>
+    </div>
+
+    <aside class="ai-panel" id="aiPanel">
+        <div class="ai-header">
+            <div class="ai-header-icon">🤖</div>
+            <div class="ai-header-info">
+                <h3>开荒助手</h3>
+                <span>● 在线</span>
+            </div>
+        </div>
+        <div class="ai-messages" id="aiMessages">
+            <div class="msg msg-system">你好！我是开荒助手 🎉<br>有什么关于电脑配置、软件下载的问题尽管问我~</div>
+        </div>
+        <div class="ai-input-area">
+            <textarea class="ai-textarea" id="aiInput" placeholder="输入问题，按 Enter 发送..." rows="2" onkeydown="handleKey(event)"></textarea>
+            <button class="ai-send" id="sendBtn" onclick="sendMessage()">➤</button>
+        </div>
+    </aside>
+</main>
+
+<footer class="footer">
+    <p>🖥️ 电脑开荒站 — 所有软件均来源于官方渠道，请支持正版</p>
+    <p style="margin-top:6px;opacity:0.6">Made with ❤️ by Sapiens AI (Agnes)</p>
+</footer>
+
+<script>
+const software = [
+    // 安全防护
+    { name: "火绒安全", desc: "简洁无弹窗的国产安全软件", cat: "security", icon: "🛡️", color: "#3b82f6", url: "https://www.huorong.cn/" },
+    { name: "360安全卫士", desc: "功能全面的系统安全清理工具", cat: "security", icon: "🔰", color: "#22c55e", url: "https://get.360.cn/" },
+    { name: "360杀毒", desc: "云端查杀引擎，实时防护", cat: "security", icon: "🦠", color: "#16a34a", url: "https://ks360.360.cn/" },
+    { name: "Windows Defender", desc: "系统自带，无需额外安装", cat: "security", icon: "🪟", color: "#0ea5e9", url: "https://www.microsoft.com/zh-cn/windows/windows-security" },
+    { name: "Geek Uninstaller", desc: "强力卸载工具，清理残留", cat: "security", icon: "🧹", color: "#8b5cf6", url: "https://geekuninstaller.com/" },
+
+    // 浏览器
+    { name: "Chrome", desc: "Google 旗下最流行的浏览器", cat: "browser", icon: "🌈", color: "#f59e0b", url: "https://www.google.com/chrome/" },
+    { name: "Edge", desc: "微软基于 Chromium 打造", cat: "browser", icon: "🔵", color: "#3b82f6", url: "https://www.microsoft.com/edge" },
+    { name: "Firefox", desc: "开源自由的 Mozilla 浏览器", cat: "browser", icon: "🦊", color: "#ef4444", url: "https://www.mozilla.org/firefox/" },
+    { name: "Brave", desc: "隐私保护型浏览器", cat: "browser", icon: "🦁", color: "#fb923c", url: "https://brave.com/zh-cn/" },
+    { name: "Arc", desc: "全新设计理念的浏览器", cat: "browser", icon: "🟣", color: "#7c3aed", url: "https://arc.net/" },
+
+    // AI 工具
+    { name: "DeepSeek", desc: "深度求索 AI 大模型", cat: "ai", icon: "🧠", color: "#7c3aed", url: "https://chat.deepseek.com/" },
+    { name: "豆包", desc: "字节跳动 AI 助手", cat: "ai", icon: "💬", color: "#3b82f6", url: "https://www.doubao.com/" },
+    { name: "文心一言", desc: "百度 AI 大语言模型", cat: "ai", icon: "📖", color: "#2563eb", url: "https://yiyan.baidu.com/" },
+    { name: "通义千问", desc: "阿里巴巴 AI 大模型", cat: "ai", icon: "🔮", color: "#7c3aed", url: "https://tongyi.aliyun.com/" },
+    { name: "Kimi", desc: "月之暗面 AI 助手，长文本处理", cat: "ai", icon: "🌙", color: "#0ea5e9", url: "https://kimi.moonshot.cn/" },
+    { name: "Claude", desc: "Anthropic 顶级 AI 助手", cat: "ai", icon: "💎", color: "#a855f7", url: "https://claude.ai/" },
+    { name: "ChatGPT", desc: "OpenAI 旗舰 AI 产品", cat: "ai", icon: "✨", color: "#10b981", url: "https://chat.openai.com/" },
+    { name: "秘塔AI搜索", desc: "无广告 AI 搜索引擎", cat: "ai", icon: "🔍", color: "#f97316", url: "https://metaso.cn/" },
+
+    // 游戏平台
+    { name: "Steam", desc: "全球最大 PC 游戏平台", cat: "game", icon: "🎮", color: "#1b2838", url: "https://store.steampowered.com/" },
+    { name: "Epic Games", desc: "每周免费领取游戏", cat: "game", icon: "🎯", color: "#3b82f6", url: "https://www.epicgames.com/store/zh-CN/" },
+    { name: "WeGame", desc: "腾讯游戏平台", cat: "game", icon: "🕹️", color: "#ef4444", url: "https://www.tgp.qq.com/" },
+    { name: "原神", desc: "米哈游开放世界 RPG", cat: "game", icon: "⚡", color: "#f59e0b", url: "https://ys.mihoyo.com/" },
+
+    // 办公文档
+    { name: "WPS Office", desc: "国产办公软件套件", cat: "office", icon: "📝", color: "#ef4444", url: "https://www.wps.cn/" },
+    { name: "Microsoft Office", desc: "微软办公套件", cat: "office", icon: "📘", color: "#3b82f6", url: "https://www.microsoft.com/office/" },
+    { name: "Typora", desc: "极简 Markdown 编辑器", cat: "office", icon: "✍️", color: "#8b5cf6", url: "https://typora.io/" },
+    { name: "Notion", desc: "All-in-one 工作笔记", cat: "office", icon: "📓", color: "#171717", url: "https://www.notion.so/zh-cn" },
+    { name: "飞书", desc: "字节跳动企业协作平台", cat: "office", icon: "🚀", color: "#3b82f6", url: "https://www.feishu.cn/" },
+    { name: "钉钉", desc: "阿里巴巴企业办公", cat: "office", icon: "📌", color: "#3b82f6", url: "https://www.dingtalk.com/" },
+    { name: "腾讯文档", desc: "在线协作文档", cat: "office", icon: "📊", color: "#07c160", url: "https://docs.qq.com/" },
+
+    // 影音娱乐
+    { name: "PotPlayer", desc: "功能强大的本地播放器", cat: "multimedia", icon: "▶️", color: "#ef4444", url: "https://potplayer.tistory.com/" },
+    { name: "VLC", desc: "开源全能播放器", cat: "multimedia", icon: "🍊", color: "#f97316", url: "https://www.videolan.org/vlc/" },
+    { name: "哔哩哔哩", desc: "国内知名视频弹幕网站", cat: "multimedia", icon: "📺", color: "#fb7185", url: "https://www.bilibili.com/" },
+    { name: "网易云音乐", desc: "高品质音乐流媒体", cat: "multimedia", icon: "🎵", color: "#ef4444", url: "https://music.163.com/" },
+    { name: "QQ音乐", desc: "腾讯音乐流媒体", cat: "multimedia", icon: "🎶", color: "#07c160", url: "https://y.qq.com/" },
+    { name: "剪映", desc: "字节跳动视频剪辑软件", cat: "multimedia", icon: "✂️", color: "#3b82f6", url: "https://www.jianying.com/" },
+    { name: "OBS Studio", desc: "开源直播录屏软件", cat: "multimedia", icon: "📹", color: "#333", url: "https://obsproject.com/zh-cn" },
+    { name: "爱奇艺", desc: "在线视频平台", cat: "multimedia", icon: "🎬", color: "#ff6600", url: "https://www.iqiyi.com/" },
+    { name: "腾讯视频", desc: "腾讯在线视频平台", cat: "multimedia", icon: "💙", color: "#07c160", url: "https://v.qq.com/" },
+
+    // 开发工具
+    { name: "VS Code", desc: "微软开源代码编辑器", cat: "dev", icon: "💻", color: "#007acc", url: "https://code.visualstudio.com/" },
+    { name: "Git", desc: "分布式版本控制系统", cat: "dev", icon: "📦", color: "#f05032", url: "https://git-scm.com/" },
+    { name: "Node.js", desc: "JavaScript 运行环境", cat: "dev", icon: "🟢", color: "#339933", url: "https://nodejs.org/" },
+    { name: "GitHub", desc: "全球最大代码托管平台", cat: "dev", icon: "🐙", color: "#6e40c9", url: "https://github.com/" },
+    { name: "Docker", desc: "容器化开发部署工具", cat: "dev", icon: "🐳", color: "#2496ed", url: "https://www.docker.com/" },
+    { name: "Postman", desc: "API 接口测试工具", cat: "dev", icon: "📨", color: "#ff6c37", url: "https://www.postman.com/" },
+    { name: "PyCharm", desc: "Python 集成开发环境", cat: "dev", icon: "🐍", color: "#f9a825", url: "https://www.jetbrains.com/pycharm/" },
+    { name: "DataGrip", desc: "JetBrains 数据库工具", cat: "dev", icon: "🗄️", color: "#6b52d1", url: "https://www.jetbrains.com/datagrip/" },
+
+    // 系统工具
+    { name: "Bandizip", desc: "轻量级压缩解压工具", cat: "utility", icon: "📦", color: "#3b82f6", url: "https://bandisoft.com/bandizip/" },
+    { name: "Everything", desc: "秒搜文件神器", cat: "utility", icon: "🔎", color: "#f59e0b", url: "https://www.voidtools.com/zh-cn/" },
+    { name: "Snipaste", desc: "截图 + 贴图神器", cat: "utility", icon: "📋", color: "#10b981", url: "https://www.snipaste.com/" },
+    { name: "PowerToys", desc: "微软高级系统工具集", cat: "utility", icon: "🔧", color: "#0078d4", url: "https://github.com/microsoft/PowerToys" },
+    { name: "Dism++", desc: "系统清理优化工具", cat: "utility", icon: "⚙️", color: "#8b5cf6", url: "https://www.chuyu.me/" },
+    { name: "Sumatra PDF", desc: "超轻量 PDF 阅读器", cat: "utility", icon: "📄", color: "#3b82f6", url: "https://www.sumatrapdfreader.org/free-pdf-reader" },
+    { name: "TranslucentTB", desc: "任务栏透明化工具", cat: "utility", icon: "🪟", color: "#0ea5e9", url: "https://github.com/TranslucentTB/TranslucentTB" },
+
+    // 下载工具
+    { name: "IDM", desc: "最强下载加速工具", cat: "download", icon: "⬇️", color: "#f59e0b", url: "https://www.internetdownloadmanager.com/" },
+    { name: "Motrix", desc: "开源多功能下载器", cat: "download", icon: "🚀", color: "#3b82f6", url: "https://motrix.app/" },
+    { name: "迅雷", desc: "老牌下载工具", cat: "download", icon: "⚡", color: "#f59e0b", url: "https://xl9.xunlei.com/" },
+    { name: "qBittorrent", desc: "开源 BT 下载工具", cat: "download", icon: "🌊", color: "#3b82f6", url: "https://www.qbittorrent.org/" },
+
+    // 通讯社交
+    { name: "微信", desc: "最主流的社交软件", cat: "comm", icon: "💬", color: "#07c160", url: "https://pc.weixin.qq.com/" },
+    { name: "QQ", desc: "腾讯即时通讯", cat: "comm", icon: "🐧", color: "#12b7f5", url: "https://im.qq.com/pcqq/index.shtml" },
+    { name: "Telegram", desc: "加密通讯软件", cat: "comm", icon: "✈️", color: "#29b6f6", url: "https://telegram.org/" },
+    { name: "Discord", desc: "游戏语音聊天平台", cat: "comm", icon: "🎙️", color: "#5865f2", url: "https://discord.com/" },
+    { name: "Zoom", desc: "视频会议软件", cat: "comm", icon: "📹", color: "#2d8cff", url: "https://zoom.us/" },
+];
+
+let currentCategory = 'all';
+
+function getCatName(cat) {
+    const map = { security:'安全防护', browser:'浏览器', ai:'AI工具', game:'游戏平台', office:'办公文档', multimedia:'影音娱乐', dev:'开发工具', utility:'系统工具', download:'下载工具', comm:'通讯社交' };
+    return map[cat] || cat;
+}
+
+function renderSoftware(list) {
+    const grid = document.getElementById('softwareGrid');
+    if (list.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted)">😕 没有找到相关软件，试试其他关键词？</div>';
+        return;
+    }
+    grid.innerHTML = list.map((s, i) => `
+        <a href="${s.url}" target="_blank" rel="noopener" class="soft-card fade-in" style="animation-delay:${i * 30}ms">
+            <div class="soft-icon" style="background:${s.color}22;color:${s.color};border:1px solid ${s.color}44">${s.icon}</div>
+            <div class="soft-name">${s.name}</div>
+            <div class="soft-desc">${s.desc}</div>
+            <div class="soft-tag">${getCatName(s.cat)}</div>
+        </a>
+    `).join('');
+}
+
+function selectCategory(cat) {
+    currentCategory = cat;
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+    filterSoftware();
+}
+
+function filterSoftware() {
+    const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+    let list = currentCategory === 'all' ? software : software.filter(s => s.cat === currentCategory);
+    if (kw) list = list.filter(s => s.name.toLowerCase().includes(kw) || s.desc.toLowerCase().includes(kw) || getCatName(s.cat).includes(kw));
+    renderSoftware(list);
+}
+
+// ==================== AI 聊天 ====================
+const API_KEY = 'sk-WF0E1FUA8OXKBMv1DHtQOpNVOV1H11vg6CvZq9IBsaAqNdhE';
+const CHAT_URL = 'https://api.agnes-ai.com/v1/chat/completions';
+
+let chatHistory = [];
+const SYSTEM_PROMPT = `你是一个专业的电脑开荒助手，名叫"开荒小助"。你的任务是：
+1. 帮助用户选择新电脑需要安装的软件
+2. 解答关于软件安装、配置的问题
+3. 推荐适合用户需求的软件组合
+4. 提供电脑使用技巧和建议
+请用简洁、友好的中文回答。`;
+
+chatHistory.push({ role: 'system', content: SYSTEM_PROMPT });
+
+function appendMessage(role, text) {
+    const container = document.getElementById('aiMessages');
+    const div = document.createElement('div');
+    div.className = `msg msg-${role}`;
+    div.textContent = text;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+    return div;
+}
+
+function showTyping() {
+    const container = document.getElementById('aiMessages');
+    const div = document.createElement('div');
+    div.className = 'typing-indicator';
+    div.id = 'typing';
+    div.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping() {
+    const t = document.getElementById('typing');
+    if (t) t.remove();
+}
+
+async function sendMessage() {
+    const input = document.getElementById('aiInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    input.style.height = 'auto';
+    appendMessage('user', text);
+    chatHistory.push({ role: 'user', content: text });
+
+    const sendBtn = document.getElementById('sendBtn');
+    sendBtn.disabled = true;
+    showTyping();
+
+    try {
+        const resp = await fetch(CHAT_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${API_KEY}`
+            },
+            body: JSON.stringify({
+                model: 'agnes-2.5-flash',
+                messages: chatHistory,
+                temperature: 0.7,
+                max_tokens: 1024
+            })
+        });
+
+        removeTyping();
+
+        if (!resp.ok) {
+            const err = await resp.text();
+            appendMessage('ai', `⚠️ 请求失败 (${resp.status})：${err}`);
+            return;
+        }
+
+        const data = await resp.json();
+        const reply = data.choices?.[0]?.message?.content || '抱歉，我暂时无法回答。';
+        chatHistory.push({ role: 'assistant', content: reply });
+        appendMessage('ai', reply);
+    } catch (e) {
+        removeTyping();
+        appendMessage('ai', `❌ 网络错误：${e.message}`);
+    } finally {
+        sendBtn.disabled = false;
+        document.getElementById('aiInput').focus();
+    }
+}
+
+function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+}
+
+function scrollToAI() {
+    document.getElementById('aiPanel').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        const btn = event.target;
+        const orig = btn.textContent;
+        btn.textContent = '✅ 已复制';
+        setTimeout(() => btn.textContent = orig, 1500);
+    });
+}
+
+document.getElementById('aiInput').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+});
+
+filterSoftware();
+</script>
+</body>
+</html>
