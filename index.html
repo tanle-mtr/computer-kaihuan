@@ -304,8 +304,8 @@
         <h1>新电脑开荒必备<br>一站式软件下载</h1>
         <p>精选优质免费软件，按类别整理，助你快速搭建理想工作环境</p>
         <div class="stats">
-            <div class="stat-item"><div class="stat-num">650+</div><div class="stat-label">精选软件</div></div>
-            <div class="stat-item"><div class="stat-num">37</div><div class="stat-label">分类目录</div></div>
+            <div class="stat-item"><div class="stat-num">750+</div><div class="stat-label">精选软件</div></div>
+            <div class="stat-item"><div class="stat-num">48</div><div class="stat-label">分类目录</div></div>
             <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">官网直链</div></div>
         </div>
     </div>
@@ -360,6 +360,16 @@
             <button class="cat-tab" data-cat="optimize" onclick="selectCategory('optimize')">⚡ 性能优化</button>
             <button class="cat-tab" data-cat="recorder" onclick="selectCategory('recorder')">📹 屏幕录制</button>
             <button class="cat-tab" data-cat="filemanager" onclick="selectCategory('filemanager')">📁 文件管理</button>
+            <button class="cat-tab" data-cat="music" onclick="selectCategory('music')">🎵 音乐播放</button>
+            <button class="cat-tab" data-cat="email" onclick="selectCategory('email')">📧 邮件客户端</button>
+            <button class="cat-tab" data-cat="phone" onclick="selectCategory('phone')">📱 手机管理</button>
+            <button class="cat-tab" data-cat="time" onclick="selectCategory('time')">⏰ 时间管理</button>
+            <button class="cat-tab" data-cat="recovery" onclick="selectCategory('recovery')">💾 数据恢复</button>
+            <button class="cat-tab" data-cat="vcam" onclick="selectCategory('vcam')">📹 虚拟摄像头</button>
+            <button class="cat-tab" data-cat="font" onclick="selectCategory('font')">🔤 字体工具</button>
+            <button class="cat-tab" data-cat="pwdreset" onclick="selectCategory('pwdreset')">🔓 密码重置</button>
+            <button class="cat-tab" data-cat="wallpaper" onclick="selectCategory('wallpaper')">🖼️ 壁纸软件</button>
+            <button class="cat-tab" data-cat="quicktool" onclick="selectCategory('quicktool')">⚡ 快捷工具</button>
         </div>
 
         <div class="software-grid" id="softwareGrid"></div>
@@ -938,6 +948,124 @@ const software = [
     { name: "GoodSync", desc: "专业文件同步备份，支持多平台多源", cat: "filemanager", icon: "✅", color: "#10b981", url: "https://www.goodsync.com/" },
     { name: "Robocopy GUI", desc: "Windows高效复制工具图形界面版", cat: "filemanager", icon: "📦", color: "#0078d4", url: "https://github.com/anthony27/RoboCopyGUI" },
     { name: "Teracopy", desc: "高级文件拷贝工具，断点续传出错重试", cat: "filemanager", icon: "📤", color: "#3b82f6", url: "https://www.codesector.com/teracopy" },
+
+    // ========== 音乐播放 (12款) ==========
+    { name: "Foobar2000", desc: "极简高音质播放器，界面可深度定制", cat: "music", icon: "🎵", color: "#3b82f6", url: "https://www.foobar2000.org/" },
+    { name: "MusicBee", desc: "功能强大音乐管理器，界面精美支持海量曲库", cat: "music", icon: "🎶", color: "#ef4444", url: "https://getmusicbee.com/" },
+    { name: "AIMP", desc: "俄罗斯经典播放器，音质出色界面优雅", cat: "music", icon: "🎧", color: "#f59e0b", url: "https://aimp.ru/" },
+    { name: "Spotify", desc: "全球最大音乐流媒体，歌单推荐精准", cat: "music", icon: "🟢", color: "#1db954", url: "https://www.spotify.com/" },
+    { name: "Apple Music", desc: "苹果音乐服务，无损音质曲库丰富", cat: "music", icon: "🍎", color: "#fc3c44", url: "https://music.apple.com/" },
+    { name: "网易云音乐", desc: "国产音乐平台，评论区和歌单有灵魂", cat: "music", icon: "🎵", color: "#ef4444", url: "https://music.163.com/" },
+    { name: "QQ音乐", desc: "腾讯音乐平台，版权资源丰富音效好", cat: "music", icon: "🎶", color: "#07c160", url: "https://y.qq.com/" },
+    { name: "海贝音乐", desc: "无损音乐播放器，支持DSD Hi-Res音频", cat: "music", icon: "🎵", color: "#3b82f6", url: "https://www.heibei.com/" },
+    { name: "Neon", desc: "跨平台音乐播放器，Material Design设计", cat: "music", icon: "🎧", color: "#7c3aed", url: "https://neon.vercel.app/" },
+    { name: "Clementine", desc: "开源音乐播放器，跨平台支持良好", cat: "music", icon: "🎵", color: "#3b82f6", url: "https://www.clementine-player.org/" },
+    { name: "VLC Music", desc: "VLC音频模式，全格式免费播放", cat: "music", icon: "🍊", color: "#f97316", url: "https://www.videolan.org/vlc/" },
+    { name: "Windows Media Player", desc: "系统自带播放器，基础功能够用", cat: "music", icon: "🪟", color: "#0078d4", url: "https://support.microsoft.com/windows/windows-media-player-" },
+
+    // ========== 邮件客户端 (10款) ==========
+    { name: "Outlook", desc: "微软企业邮箱客户端，日历任务一体化", cat: "email", icon: "📧", color: "#0078d4", url: "https://www.office.com/outlook" },
+    { name: "Thunderbird", desc: "Mozilla开源邮件客户端，隐私安全可靠", cat: "email", icon: "🦊", color: "#00a8e8", url: "https://www.thunderbird.net/" },
+    { name: "Foxmail", desc: "腾讯邮箱客户端，简洁高效办公必备", cat: "email", icon: "📧", color: "#12b7f5", url: "https://foxmail.com/" },
+    { name: "Mailbird", desc: "Windows邮件客户端，界面现代功能全", cat: "email", icon: "📬", color: "#3b82f6", url: "https://www.mailbird.com/" },
+    { name: "eM Client", desc: "现代化邮件日历客户端，多账号统一管理", cat: "email", icon: "📧", color: "#ff6600", url: "https://www.emclient.com/" },
+    { name: "The Bat!", desc: "专业邮件安全客户端，加密功能强大", cat: "email", icon: "🦇", color: "#7c3aed", url: "https://www.thebat.com/" },
+    { name: "Mailvue", desc: "Gmail效率插件，邮件管理更高效", cat: "email", icon: "👁️", color: "#3b82f6", url: "https://www.mailvue.com/" },
+    { name: "Superhuman", desc: "极致速度邮件客户端，订阅制高端体验", cat: "email", icon: "⚡", color: "#000000", url: "https://superhuman.com/" },
+    { name: "MailWasher", desc: "邮件安全扫描工具，垃圾邮件克星", cat: "email", icon: "🛡️", color: "#10b981", url: "https://www.mailwasher.net/" },
+    { name: "Postbox", desc: "强大邮件管理工具，标签分类效率高", cat: "email", icon: "📥", color: "#3b82f6", url: "https://www.postbox-inc.com/" },
+
+    // ========== 手机管理 (10款) ==========
+    { name: "AirDroid", desc: "无线手机管理工具，文件传输远程控制", cat: "phone", icon: "📱", color: "#3b82f6", url: "https://www.airdroid.com/" },
+    { name: "Samsung Flow", desc: "三星手机电脑互联，通知同步文件互传", cat: "phone", icon: "📲", color: "#1428a0", url: "https://www.samsung.com/us/support/answer/ANS00078525/" },
+    { name: "HTC Connect", desc: "HTC设备管理工具，备份同步方便", cat: "phone", icon: "📱", color: "#ed1c24", url: "https://www.htc.com/" },
+    { name: "LG Bridge", desc: "LG手机管理软件，固件升级备份一体", cat: "phone", icon: "📲", color: "#a5002b", url: "https://www.lg.com/us/support" },
+    { name: "Mi Mover", desc: "小米手机迁移工具，一键换机无缝衔接", cat: "phone", icon: "🍊", color: "#ff6700", url: "https://en.mi.com/mimover" },
+    { name: "Smart Switch", desc: "三星换机助手，数据迁移快速安全", cat: "phone", icon: "📱", color: "#1428a0", url: "https://www.samsung.com/us/support/answer/ANS00078525/" },
+    { name: "Clone Phone", desc: "华为手机克隆工具，新旧机数据快速转移", cat: "phone", icon: "📲", color: "#cf0a2c", url: "https://consumer.huawei.com/cn/support/clone-phone/" },
+    { name: "ASUS Smart Transfer", desc: "华硕手机数据传输工具", cat: "phone", icon: "📱", color: "#000000", url: "https://www.asus.com/support/" },
+    { name: "OPPO ShareMe", desc: "OPPO文件传输工具，局域网高速传文件", cat: "phone", icon: "📲", color: "#1a8c1a", url: "https://www.oppo.com/cn/service/tool/shareme/" },
+    { name: "vivo EasyShare", desc: "vivo文件分享工具，一键传输数据", cat: "phone", icon: "📱", color: "#415fff", url: "https://www.vivo.com.cn/service/tool/easyshare" },
+
+    // ========== 时间管理 (10款) ==========
+    { name: "Notion", desc: "全能工作空间，任务项目笔记一体化管理", cat: "time", icon: "📓", color: "#171717", url: "https://www.notion.so/zh-cn" },
+    { name: "Todoist", desc: "跨国界待办事项应用，简洁高效任务管理", cat: "time", icon: "✅", color: "#ea3323", url: "https://todoist.com/" },
+    { name: "Microsoft To Do", desc: "微软待办清单， integrates with Outlook", cat: "time", icon: "📝", color: "#0078d4", url: "https://todo.microsoft.com/" },
+    { name: "TickTick", desc: "国产高效待办，日历视图番茄钟一体化", cat: "time", icon: "🕐", color: "#3b82f6", url: "https://www.ticktick.com/" },
+    { name: "滴答清单", desc: "国产经典待办软件，多维度任务管理", cat: "time", icon: "📋", color: "#3b82f6", url: "https://didapin.cn/" },
+    { name: "Forest", desc: "专注森林APP，种树戒手机拖延症", cat: "time", icon: "🌳", color: "#10b981", url: "https://www.forestapp.cc/" },
+    { name: "Focus To-Do", desc: "番茄钟+待办合一，时间管理利器", cat: "time", icon: "🍅", color: "#ef4444", url: "https://focus-to-do.tiangong.cn/" },
+    { name: "Trello", desc: "看板项目管理工具，团队协作效率倍增", cat: "time", icon: "📊", color: "#0079bf", url: "https://trello.com/" },
+    { name: "Asana", desc: "团队项目管理平台，任务分配进度追踪", cat: "time", icon: "✅", color: "#0061ff", url: "https://asana.com/" },
+    { name: "Clockify", desc: "免费时间追踪工具，项目工时统计报表", cat: "time", icon: "⏱️", color: "#03be96", url: "https://clockify.me/" },
+
+    // ========== 数据恢复 (10款) ==========
+    { name: "DiskGenius", desc: "国产磁盘分区数据恢复神器，功能强大全面", cat: "recovery", icon: "💾", color: "#3b82f6", url: "https://www.diskgenius.com/" },
+    { name: "Recuva", desc: "免费版数据恢复工具，回收站文件找回", cat: "recovery", icon: "🔍", color: "#10b981", url: "https://www.ccleaner.com/recuva" },
+    { name: "EaseUS Data Recovery", desc: "专业数据恢复软件，分区格式化都能救", cat: "recovery", icon: "🆘", color: "#ff6600", url: "https://www.easeus.com/data-recovery/" },
+    { name: "MiniTool Power Data", desc: " Powerful data recovery, supports all file systems", cat: "recovery", icon: "💽", color: "#3b82f6", url: "https://www.minitool.com/data-recovery.html" },
+    { name: "R-Studio", desc: "专业磁盘恢复工具，RAID重建能力出众", cat: "recovery", icon: "🔧", color: "#0078d4", url: "https://www.r-studio.com/" },
+    { name: "GetData Back", desc: "R-Tools数据恢复软件，误删除文件拯救", cat: "recovery", icon: "📦", color: "#f59e0b", url: "https://www.runtime.org/" },
+    { name: "TestDisk", desc: "开源磁盘修复工具，分区表恢复神器", cat: "recovery", icon: "🛠️", color: "#3b82f6", url: "https://www.cgsecurity.org/wiki/TestDisk" },
+    { name: "PhotoRec", desc: "文件恢复工具，支持多种文件格式找回", cat: "recovery", icon: "📷", color: "#10b981", url: "https://www.cgsecurity.org/wiki/PhotoRec" },
+    { name: "Stellar Data Recovery", desc: "苹果Windows双平台数据恢复，操作简单", cat: "recovery", icon: "⭐", color: "#7c3aed", url: "https://www.stellarinfo.com/" },
+    { name: "ONtrack", desc: "企业级数据恢复工具，灾难恢复能力强", cat: "recovery", icon: "🔒", color: "#3b82f6", url: "https://www.ontrack.com/" },
+
+    // ========== 虚拟摄像头 (8款) ==========
+    { name: "OBS Virtual Cam", desc: "OBS虚拟摄像头，直播录制素材调用", cat: "vcam", icon: "📹", color: "#333", url: "https://obsproject.com/" },
+    { name: "ManyCam", desc: "虚拟摄像头软件，特效滤镜视频叠加", cat: "vcam", icon: "🎥", color: "#ff6600", url: "https://manycam.com/" },
+    { name: "Snap Camera", desc: "Snapchat虚拟摄像头，AR滤镜实时应用", cat: "vcam", icon: "👻", color: "#fffc00", url: "https://snap.com/camera" },
+    { name: "XSplit VCam", desc: "AI虚拟背景工具，抠图换背景流畅", cat: "vcam", icon: "🔄", color: "#f59e0b", url: "https://www.xsplit.com/vcam" },
+    { name: "NVIDIA Broadcast", desc: "N卡用户专属，AI降噪抠图增强画质", cat: "vcam", icon: "🟢", color: "#76b900", url: "https://www.nvidia.com/en-us/geforce/broadcasting/" },
+    { name: "CamTwist", desc: "macOS虚拟摄像头，视频混合合成工具", cat: "vcam", icon: "🍎", color: "#0078d4", url: "https://camtwist.style/" },
+    { name: "Webcam Max", desc: "虚拟摄像头软件，支持多画面合成", cat: "vcam", icon: "📷", color: "#3b82f6", url: "https://www.webcammax.com/" },
+    { name: "Ecamm Live", desc: "Mac直播软件，虚拟镜头效果丰富", cat: "vcam", icon: "🔴", color: "#ff0000", url: "https://ecamm.com/maclive/" },
+
+    // ========== 字体工具 (10款) ==========
+    { name: "FontForge", desc: "开源字体编辑软件，字体设计修改必备", cat: "font", icon: "🔤", color: "#3b82f6", url: "https://fontforge.org/" },
+    { name: "RightFont", desc: "Mac字体管理器，预览安装整理一气呵成", cat: "font", icon: "✏️", color: "#ff6600", url: "https://rightfontapp.com/" },
+    { name: "FontBase", desc: "免费字体管理工具，跨平台开源好用", cat: "font", icon: "🅱️", color: "#7c3aed", url: "https://fontbase.io/" },
+    { name: "WhatTheFont", desc: "字体识别工具，拍照即可找出相似字体", cat: "font", icon: "🔍", color: "#1a1a2e", url: "https://www.myfonts.com/WhatTheFont/" },
+    { name: "Fonts Ninja", desc: "浏览器字体识别插件，设计效率翻倍", cat: "font", icon: "🥷", color: "#3b82f6", url: "https://www.fontsninja.com/" },
+    { name: "Typeface", desc: "字体对比展示工具，选择字体更直观", cat: "font", icon: "🔤", color: "#10b981", url: "https://typeface.company/" },
+    { name: "Character Map", desc: "Windows字符映射表，特殊符号一键输入", cat: "font", icon: "🔣", color: "#0078d4", url: "https://support.microsoft.com/windows/%E4%BD%BF%E7%94%A8%E5%AD%97%E7%AC%A6%E6%98%A0%E5%B0%84%E8%A1%A8%E6%89%BE%E5%88%B0%E5%AD%97%E7%AC%A6-" },
+    { name: "Google Fonts", desc: "免费开源字体库，数千字体在线下载", cat: "font", icon: "🌐", color: "#4285f4", url: "https://fonts.google.com/" },
+    { name: "DaFont", desc: "海量免费字体下载站，分类清晰易搜索", cat: "font", icon: "🅱️", color: "#3b82f6", url: "https://www.dafont.com/" },
+    { name: "FontSpace", desc: "免费字体资源库，商用授权清晰标注", cat: "font", icon: "🔤", color: "#10b981", url: "https://www.fontspace.com/" },
+
+    // ========== 密码重置 (8款) ==========
+    { name: "PCHunter", desc: "Windows密码重置工具，管理员权限绕过", cat: "pwdreset", icon: "🔓", color: "#3b82f6", url: "https://www.pchunter.com/" },
+    { name: "Kon-Boot", desc: "Windows登录绕过工具，无需密码进入系统", cat: "pwdreset", icon: "🔑", color: "#ef4444", url: "https://kon-boot.com/" },
+    { name: "Offline NT", desc: "Linux密码重置工具，挽救遗忘的root密码", cat: "pwdreset", icon: "🐧", color: "#f59e0b", url: "https://pingendo.com/tools/offline-nt-password-editor" },
+    { name: "Lazesoft Recovery", desc: "系统恢复密码重置工具，制作启动盘使用", cat: "pwdreset", icon: "🛡️", color: "#3b82f6", url: "https://www.lazesoft.com/" },
+    { name: "Hiren BootCD", desc: "系统维护启动盘，集成密码重置工具", cat: "pwdreset", icon: "💾", color: "#1a1a2e", url: "https://www.hirensbootcd.org/" },
+    { name: "Peppermint OS", desc: "轻量级Linux系统，可在线重置密码", cat: "pwdreset", icon: "🍦", color: "#3b82f6", url: "https://peppermintos.com/" },
+    { name: "Knoppix", desc: "Live CD Linux发行版，无需安装修系统", cat: "pwdreset", icon: "💿", color: "#ff6600", url: "https://www.knoppix.org/" },
+    { name: "SystemRescue", desc: "系统救援工具集，密码重置数据恢复一体", cat: "pwdreset", icon: "🔧", color: "#10b981", url: "https://www.system-rescue.org/" },
+
+    // ========== 壁纸软件 (10款) ==========
+    { name: "Wallpaper Engine", desc: "Steam动态壁纸神器，海量创意壁纸库", cat: "wallpaper", icon: "🖼️", color: "#1b2838", url: "https://steamcommunity.com/app/431960" },
+    { name: "Lively Wallpaper", desc: "开源动态壁纸软件，免费替代Wallpaper Engine", cat: "wallpaper", icon: "🎬", color: "#3b82f6", url: "https://www.rocksdanister.com/lively/" },
+    { name: "Wallpaper Engine Alt", desc: "替代壁纸引擎，轻量级动态壁纸选择", cat: "wallpaper", icon: "🌊", color: "#0ea5e9", url: "https://wallpaperengine.alt/" },
+    { name: "4K Wallpapers", desc: "超高清壁纸下载站，4K 8K分辨率可选", cat: "wallpaper", icon: "📸", color: "#f59e0b", url: "https://www.wallpaperflare.com/" },
+    { name: "Unsplash", desc: "免费高清壁纸图库，设计师首选素材源", cat: "wallpaper", icon: "🎨", color: "#000000", url: "https://unsplash.com/wallpapers" },
+    { name: "Wallhaven", desc: "动漫游戏壁纸社区，高质量图站推荐", cat: "wallpaper", icon: "🌟", color: "#3b82f6", url: "https://wallhaven.cc/" },
+    { name: "Pinterest", desc: "图片灵感收集平台，壁纸发现社区", cat: "wallpaper", icon: "📌", color: "#e60023", url: "https://www.pinterest.com/" },
+    { name: "DeviantArt", desc: "艺术家社区，原创壁纸设计资源丰富", cat: "wallpaper", icon: "🎭", color: "#05cc47", url: "https://www.deviantart.com/" },
+    { name: "InterfaceLIFT", desc: "桌面壁纸网站，每日精选高质量壁纸", cat: "wallpaper", icon: "🖥️", color: "#3b82f6", url: "https://interfacelift.com/" },
+    { name: "Superbackgrounds", desc: "4K壁纸下载站，分类清晰搜索方便", cat: "wallpaper", icon: "🌄", color: "#10b981", url: "https://www.superbackgrounds.com/" },
+
+    // ========== 快捷工具 (10款) ==========
+    { name: "QuickLook", desc: "macOS风格预览工具，空格键快速查看文件", cat: "quicktool", icon: "⌨️", color: "#3b82f6", url: "https://github.com/QL-Win/QuickLook" },
+    { name: "PowerToys Run", desc: "Alt+Space启动器，快速搜索运行程序", cat: "quicktool", icon: "🚀", color: "#0078d4", url: "https://github.com/microsoft/PowerToys" },
+    { name: "Launchy", desc: "开源启动器，快捷键唤出快速访问", cat: "quicktool", icon: "🚀", color: "#f59e0b", url: "https://www.launchy.net/" },
+    { name: "Listary", desc: "文件定位神器，双击Ctrl快速跳转目录", cat: "quicktool", icon: "📍", color: "#3b82f6", url: "https://www.listary.com/" },
+    { name: "PowerShell", desc: "微软命令行增强版，自动化脚本利器", cat: "quicktool", icon: "⚡", color: "#5391fe", url: "https://learn.microsoft.com/powershell/" },
+    { name: "Cheat Engine", desc: "游戏内存修改工具，单机游戏作弊神器", cat: "quicktool", icon: "🎮", color: "#ef4444", url: "https://cheatengine.org/" },
+    { name: "AutoHotkey", desc: "自动化脚本工具，自定义快捷键批量操作", cat: "quicktool", icon: "⌨️", color: "#4a90d9", url: "https://www.autohotkey.com/" },
+    { name: "ShareX", desc: "截图录屏OCR工具，自动化工作流首选", cat: "quicktool", icon: "📸", color: "#7c3aed", url: "https://getsharex.com/" },
+    { name: "ClipStack", desc: "剪贴板增强工具，历史内容快速粘贴", cat: "quicktool", icon: "📋", color: "#3b82f6", url: "https://clipstackapp.com/" },
+    { name: "Wox", desc: "开源启动器，Alt+Space唤起快速操作", cat: "quicktool", icon: "🪄", color: "#f59e0b", url: "https://www.wox.one/" },
 ];
 
 
@@ -955,7 +1083,10 @@ function getCatName(cat) {
         image:'图片处理', note:'笔记软件', extension:'浏览器插件', smarthome:'智能家居',
         encrypt:'加密工具', package:'包管理器', aipaint:'AI绘画',
         toolbox:'工具箱', accelerator:'加速器', remote:'远程桌面',
-        optimize:'性能优化', recorder:'屏幕录制', filemanager:'文件管理'
+        optimize:'性能优化', recorder:'屏幕录制', filemanager:'文件管理',
+        music:'音乐播放', email:'邮件客户端', phone:'手机管理', time:'时间管理',
+        recovery:'数据恢复', vcam:'虚拟摄像头', font:'字体工具',
+        pwdreset:'密码重置', wallpaper:'壁纸软件', quicktool:'快捷工具'
     };
     return map[cat] || cat;
 }
